@@ -58,6 +58,11 @@ const probes = [
     code: "declare const value: any;\nexport const count: number = value;",
   },
   {
+    // A failure's tag is its error code: recover with Effect.catchTag instead.
+    rule: "anti-slop-effect(no-manual-tag-comparison)",
+    code: 'declare const failure: { readonly _tag: string };\nexport const missing = failure._tag === "NOT_FOUND";',
+  },
+  {
     rule: "vitest(no-focused-tests)",
     test: true,
     code: 'import { it } from "vitest";\nit.only("focused", () => {});',
