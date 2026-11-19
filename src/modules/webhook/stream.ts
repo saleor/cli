@@ -91,7 +91,7 @@ export const untilCtrlC = <A, E, R>(effect: Effect.Effect<A, E, R>) =>
     // A side that interrupts itself does not end a race, so the race only says
     // which side finished; interrupting comes after, once the loser has cleaned up.
     const outcome = yield* Effect.raceFirst(
-      Effect.map(effect, Option.some),
+      Effect.asSome(effect),
       Effect.as(interrupted, Option.none<A>())
     );
 

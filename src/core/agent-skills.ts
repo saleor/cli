@@ -106,7 +106,11 @@ export const installSkills = (directory: string, indexUrl = SKILLS_INDEX) =>
       }),
     try: async (): Promise<SkillsInstalled> => {
       const response = await download(indexUrl);
-      const index = Schema.decodeUnknownSync(SkillIndex)(await response.json());
+
+      const index = await Schema.decodeUnknownPromise(SkillIndex)(
+        await response.json()
+      );
+
       const installed: string[] = [];
       const skipped: string[] = [];
 

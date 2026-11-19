@@ -144,6 +144,6 @@ export const cloudStores = {
   }),
   populate,
   remove,
-  staffToken: cloudLoginToken,
+  staffToken: () => cloudLoginToken,
   token: cloudAppToken,
 } satisfies StoreSource<unknown>;

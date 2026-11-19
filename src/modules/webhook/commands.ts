@@ -40,7 +40,7 @@ export const eventNames = (input: Option.Option<string>) =>
 
 const readSubscription = (file: Option.Option<string>) =>
   Option.match(file, {
-    onNone: () => Effect.succeed(undefined),
+    onNone: () => Effect.undefined,
     onSome: (path) =>
       Effect.try({
         catch: () => fail("USAGE_ERROR", `Could not read "${path}".`),

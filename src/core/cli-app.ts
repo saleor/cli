@@ -80,7 +80,7 @@ export const cliAppToken = (store: Store, login: Login) =>
         Effect.flatMap((answer) =>
           answer.errors.length > 0
             ? Effect.succeed(Option.none<S["Type"]>())
-            : Schema.decodeUnknownEffect(schema)(answer.data).pipe(
+            : Schema.decodeEffect(schema)(answer.data).pipe(
                 Effect.asSome,
                 Effect.mapError(() => unexpectedAnswer(store))
               )

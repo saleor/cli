@@ -13,7 +13,7 @@ import {
   decideTask,
 } from "./readiness.ts";
 
-const env = Schema.decodeUnknownSync(EnvironmentResponse)(samples.environment);
+const env = Schema.decodeSync(EnvironmentResponse)(samples.environment);
 const busy = { ...env, blocking_tasks_in_progress: true };
 const maintenance = { ...env, maintenance_mode: true };
 

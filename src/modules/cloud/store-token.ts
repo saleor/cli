@@ -40,4 +40,4 @@ export const cloudAppToken = (store: Store) =>
 // staff user for the account, and Saleor reads it the same way in `Authorization` as
 // in `Authorization-Bearer`. Used only where an app token cannot do (installing and
 // creating apps), since it lasts less than the app's token.
-export const cloudLoginToken = () => loginToken;
+export const cloudLoginToken = loginToken;

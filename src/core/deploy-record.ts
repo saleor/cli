@@ -22,7 +22,7 @@ type Deployments = typeof DeploymentsSchema.Type;
 const readState = (): Deployments => {
   try {
     return Option.getOrElse(
-      Schema.decodeUnknownOption(Schema.fromJsonString(DeploymentsSchema))(
+      Schema.decodeOption(Schema.fromJsonString(DeploymentsSchema))(
         readFileSync(stateFile(), "utf-8")
       ),
       () => ({})
