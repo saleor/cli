@@ -1,4 +1,4 @@
-import { Context, Effect, Layer, Schema } from "effect";
+import { Clock, Context, Effect, Layer, Schema } from "effect";
 import type { HttpClient } from "effect/http";
 import { type CliFailure, fail } from "../../../core/errors.ts";
 import { command } from "../../../core/invocation.ts";
@@ -176,12 +176,13 @@ export const SessionLive = Layer.effect(
         }
 
         const tokens = yield* loadTokens;
+        const now = yield* Clock.currentTimeMillis;
 
         // A login whose refresh token has lapsed cannot be used without logging in again.
         if (
           tokens === undefined ||
           (tokens.refreshExpiresAt !== undefined &&
-            tokens.refreshExpiresAt <= Date.now())
+            tokens.refreshExpiresAt <= now)
         ) {
           return { source: "none" as const, store: store.backend };
         }

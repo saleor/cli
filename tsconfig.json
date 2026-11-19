@@ -18,6 +18,7 @@
         "name": "@effect/language-service",
         "diagnosticSeverity": {
           "effectSucceedWithVoid": "error",
+          "globalDateInEffect": "error",
           "lazyEffect": "error",
           "mapSomeToAsSome": "error",
           "optionMatchToFromOption": "error",

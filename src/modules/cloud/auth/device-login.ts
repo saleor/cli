@@ -1,4 +1,4 @@
-import { Effect } from "effect";
+import { Clock, DateTime, Effect } from "effect";
 import { openBrowser } from "../../../core/interaction.ts";
 import { notice } from "../../../core/output.ts";
 import { pollForTokens, requestDeviceCode } from "./device-grant.ts";
@@ -17,8 +17,10 @@ export const deviceLogin = (openInBrowser: boolean) =>
     const session = yield* Session;
     const pending = yield* session.pendingGrant;
 
+    const now = yield* Clock.currentTimeMillis;
+
     const grant =
-      pending !== undefined && pending.expiresAt - 30_000 > Date.now()
+      pending !== undefined && pending.expiresAt - 30_000 > now
         ? pending
         : yield* requestDeviceCode;
 
@@ -39,7 +41,7 @@ export const deviceLogin = (openInBrowser: boolean) =>
       ].join("\n"),
       {
         event: "login",
-        expiresAt: new Date(grant.expiresAt).toISOString(),
+        expiresAt: DateTime.formatIso(DateTime.makeUnsafe(grant.expiresAt)),
         userCode: grant.userCode,
         verificationUrl: url,
       }

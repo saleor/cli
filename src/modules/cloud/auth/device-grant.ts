@@ -1,4 +1,4 @@
-import { Data, Duration, Effect, Match, Option, Schema } from "effect";
+import { Clock, Data, Duration, Effect, Match, Option, Schema } from "effect";
 import { converge, done, failWith, wait } from "../../../core/converge.ts";
 import { HttpClient, HttpClientRequest } from "effect/http";
 import { fail } from "../../../core/errors.ts";
@@ -116,7 +116,7 @@ export const requestDeviceCode = Effect.gen(function* () {
 
   const grant: PendingDeviceGrant = {
     deviceCode: parsed.device_code,
-    expiresAt: Date.now() + parsed.expires_in * 1000,
+    expiresAt: (yield* Clock.currentTimeMillis) + parsed.expires_in * 1000,
     intervalSeconds: parsed.interval ?? 5,
     userCode: parsed.user_code,
     verificationUri: parsed.verification_uri,

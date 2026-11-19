@@ -1,4 +1,4 @@
-import { Effect, Option, Schema } from "effect";
+import { DateTime, Effect, Option, Schema } from "effect";
 import {
   chmodSync,
   existsSync,
@@ -189,7 +189,7 @@ const makeBackup = (config: LocalConfig, name: string) =>
     yield* packMedia(compose, partial);
 
     const manifest: Manifest = {
-      createdAt: new Date().toISOString(),
+      createdAt: DateTime.formatIso(yield* DateTime.now),
       name,
       saleorVersion: config.saleorVersion,
       store: config.name,
