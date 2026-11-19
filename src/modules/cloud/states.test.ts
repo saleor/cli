@@ -52,12 +52,11 @@ describe("Cloud task", () => {
   it("names a timed-out task in its failure", () => {
     const step = decideTask("Backup", "job")(classifyTask(task("TIMED_OUT")));
 
-    expect(step).toMatchObject({
-      failure: {
-        code: "TASK_FAILED",
-        message: "Backup timed out in Saleor Cloud.",
-      },
-    });
+    expect(step).toHaveProperty("failure._tag", "TASK_FAILED");
+    expect(step).toHaveProperty(
+      "failure.message",
+      "Backup timed out in Saleor Cloud."
+    );
   });
 });
 
@@ -106,9 +105,7 @@ describe("new environment", () => {
   });
 
   it("fails when the environment was deleted meanwhile", () => {
-    expect(decide(classify({}))).toMatchObject({
-      failure: { code: "NOT_FOUND" },
-    });
+    expect(decide(classify({}))).toHaveProperty("failure._tag", "NOT_FOUND");
   });
 });
 
@@ -163,9 +160,10 @@ describe("device grant", () => {
       "API_ERROR",
     ],
   ] as const)("fails for %j with %s", (body, code) => {
-    expect(decideGrant(classifyGrantAnswer(400, body))).toMatchObject({
-      failure: { code },
-    });
+    expect(decideGrant(classifyGrantAnswer(400, body))).toHaveProperty(
+      "failure._tag",
+      code
+    );
   });
 
   it("keeps the server's description of a refused poll", () => {

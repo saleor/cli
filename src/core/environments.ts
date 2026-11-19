@@ -7,7 +7,7 @@ import {
   type Planned,
   type RemoveResult,
 } from "./action.ts";
-import { type CliFailure, fail } from "./errors.ts";
+import { fail } from "./errors.ts";
 import { type Input, type InputValue, option } from "./inputs.ts";
 import {
   type StoreSource,
@@ -83,13 +83,17 @@ const listCommand = env.list({
 
       const lists = yield* Effect.forEach(sources, (source) =>
         source.list.pipe(
-          Effect.catchTag("CliFailure", (failure: CliFailure) =>
+          Effect.catchTag("AUTH_REQUIRED", () =>
             Effect.as(
               notice(
-                failure.code === "AUTH_REQUIRED"
-                  ? `${source.label} stores are not listed: you are not logged in. Log in with: ${command("login")}`
-                  : `Could not list ${source.label} stores: ${failure.message}`
+                `${source.label} stores are not listed: you are not logged in. Log in with: ${command("login")}`
               ),
+              []
+            )
+          ),
+          Effect.catch((error) =>
+            Effect.as(
+              notice(`Could not list ${source.label} stores: ${error.message}`),
               []
             )
           )

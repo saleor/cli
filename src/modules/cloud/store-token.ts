@@ -13,10 +13,7 @@ const loginToken = Effect.gen(function* () {
 
   return yield* session.credential.pipe(
     Effect.map((credential) => Option.some(credential.token)),
-    Effect.catchIf(
-      (failure) => failure.code === "AUTH_REQUIRED",
-      () => Effect.succeedNone
-    )
+    Effect.catchTag("AUTH_REQUIRED", () => Effect.succeedNone)
   );
 });
 

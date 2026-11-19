@@ -97,17 +97,14 @@ const deleteAgain = (
   id: string
 ) =>
   deleteApp(client, id).pipe(
-    Effect.catchIf(
-      (failure) =>
-        failure.code === "STORE_AUTH_INVALID" && source.token !== undefined,
-      (failure) =>
-        Effect.flatMap(
-          source.token?.(store) ?? Effect.succeedNone,
-          Option.match({
-            onNone: () => Effect.fail(failure),
-            onSome: (token) => deleteApp({ store, token }, id),
-          })
-        )
+    Effect.catchTag("STORE_AUTH_INVALID", (failure) =>
+      Effect.flatMap(
+        source.token?.(store) ?? Effect.succeedNone,
+        Option.match({
+          onNone: () => Effect.fail(failure),
+          onSome: (token) => deleteApp({ store, token }, id),
+        })
+      )
     )
   );
 

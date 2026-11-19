@@ -127,7 +127,7 @@ it("never asks in a dry run, and lists what could be passed", async () => {
     Effect.flip(resolve(given(), { dryRun: true }).effect)
   );
 
-  expect(failure.code).toBe("CONTEXT_MISSING");
+  expect(failure._tag).toBe("CONTEXT_MISSING");
   expect(failure.suggestion).toContain("--org <slug>");
   expect(failure.details).toMatchObject({ choices: ["acme"] });
 });

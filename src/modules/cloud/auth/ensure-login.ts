@@ -17,20 +17,18 @@ export const ensureLoggedIn = Effect.gen(function* () {
 
   const loggedIn = yield* session.credential.pipe(
     Effect.as(true),
-    Effect.catchIf(
-      (failure) => failure.code === "AUTH_REQUIRED",
-      (failure) =>
-        Effect.gen(function* () {
-          yield* notice(failure.message);
+    Effect.catchTag("AUTH_REQUIRED", (failure) =>
+      Effect.gen(function* () {
+        yield* notice(failure.message);
 
-          if (!(yield* askConfirm("Log in now in your browser?"))) {
-            return yield* failure;
-          }
+        if (!(yield* askConfirm("Log in now in your browser?"))) {
+          return yield* failure;
+        }
 
-          yield* deviceLogin(true);
+        yield* deviceLogin(true);
 
-          return false;
-        })
+        return false;
+      })
     )
   );
 

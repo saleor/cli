@@ -68,17 +68,16 @@ it("fails with Saleor's message when the installation failed", () => {
   );
 
   expect(step._tag).toBe("Fail");
-  expect(step).toMatchObject({
-    failure: {
-      code: "STORE_ERROR",
-      message: "local:demo could not install Example: Manifest unreachable",
-    },
-  });
+  expect(step).toHaveProperty("failure._tag", "STORE_ERROR");
+  expect(step).toHaveProperty(
+    "failure.message",
+    "local:demo could not install Example: Manifest unreachable"
+  );
 });
 
 it("fails when the installation finished without the app", () => {
   const step = decide(classifyInstall({ apps: [], installations: [] }, wanted));
 
   expect(step._tag).toBe("Fail");
-  expect(step).toMatchObject({ failure: { code: "STORE_ERROR" } });
+  expect(step).toHaveProperty("failure._tag", "STORE_ERROR");
 });

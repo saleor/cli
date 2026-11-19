@@ -1,4 +1,4 @@
-import { Context, Effect, Option, type Schema } from "effect";
+import { Context, Effect, Option, Predicate, type Schema } from "effect";
 import { isGiven, named } from "./target.ts";
 import {
   changes,
@@ -508,8 +508,8 @@ export const setupCommand = <R>(
   // A store that could not be resolved without questions might have been meant for
   // another provider: say how to ask for it.
   const otherProviders = (failure: CliFailure) =>
-    failure.code === "CONTEXT_MISSING"
-      ? fail(failure.code, failure.message, {
+    Predicate.isTagged(failure, "CONTEXT_MISSING")
+      ? fail("CONTEXT_MISSING", failure.message, {
           details: failure.details,
           suggestion: [
             failure.suggestion,

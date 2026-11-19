@@ -1,5 +1,5 @@
 import { spinner } from "@clack/prompts";
-import { Effect, Exit, Option } from "effect";
+import { Effect, Exit, Option, Predicate } from "effect";
 import { Flag, GlobalFlag } from "effect/cli";
 import path from "node:path";
 import { Writable } from "node:stream";
@@ -120,7 +120,7 @@ export const successEnvelope = <A>(data: A): Envelope<A> => ({
 
 export const failureEnvelope = (failure: CliFailure): Envelope<never> => {
   const error: Extract<Envelope<never>, { ok: false }>["error"] = {
-    code: failure.code,
+    code: failure._tag,
     message: failure.message,
     retry: failure.retry ?? false,
     suggestion: failure.suggestion ?? null,
@@ -154,7 +154,7 @@ export const writeTextFailure = (failure: CliFailure) =>
   Effect.sync(() => {
     const colors = useColors(process.stderr);
 
-    const cancelled = failure.code === "CANCELLED";
+    const cancelled = Predicate.isTagged(failure, "CANCELLED");
 
     const message =
       colors && !cancelled

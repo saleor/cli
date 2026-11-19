@@ -23,7 +23,7 @@ it("refuses while a live process holds the lock, and releases it afterwards", as
     locked(Effect.flip(locked(Effect.succeed("never"))))
   );
 
-  expect(inner.code).toBe("BUSY");
+  expect(inner._tag).toBe("BUSY");
   expect(inner.retry).toBe(true);
   expect(existsSync(path.join(dir, ".demo.lock"))).toBe(false);
 });

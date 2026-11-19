@@ -2,7 +2,12 @@ import { Effect, Schema } from "effect";
 import { converge, done, wait } from "../../core/converge.ts";
 import { rmSync } from "node:fs";
 import type { TargetRef } from "../../core/action.ts";
-import { type CliFailure, fail } from "../../core/errors.ts";
+import {
+  type CliFailure,
+  type CliFailureOf,
+  type Failure,
+  fail,
+} from "../../core/errors.ts";
 import { type StoreState, storeFrom } from "../../core/store.ts";
 import { localState } from "./store-state.ts";
 import { command } from "../../core/invocation.ts";
@@ -177,20 +182,27 @@ const requireFreePorts = (
 const MISSING_IMAGE = /not found|manifest unknown|failed to resolve reference/i;
 
 // A version that was never published fails the pull; say that rather than "check Docker".
-const explainPullFailure = (config: LocalConfig) => (failure: CliFailure) =>
-  failure.code === "IMAGE_PULL_FAILED" &&
-  MISSING_IMAGE.test(failure.message) &&
-  failure.message.includes(`saleor/saleor:${config.saleorVersion}`)
-    ? Effect.fail(
-        fail(
-          "USAGE_ERROR",
-          `Saleor ${config.saleorVersion} is not published as a Docker image (ghcr.io/saleor/saleor:${config.saleorVersion}).`,
-          {
-            suggestion: `Pick a released version from https://github.com/saleor/saleor/releases, then run: ${command("init", "--local", "--name", config.name, "--saleor-version", "<version>")}`,
-          }
+const explainPullFailure =
+  (config: LocalConfig) =>
+  (
+    failure: Failure<"IMAGE_PULL_FAILED">
+  ): Effect.Effect<never, CliFailureOf<"IMAGE_PULL_FAILED" | "USAGE_ERROR">> =>
+    MISSING_IMAGE.test(failure.message) &&
+    failure.message.includes(`saleor/saleor:${config.saleorVersion}`)
+      ? Effect.fail(
+          fail(
+            "USAGE_ERROR",
+            `Saleor ${config.saleorVersion} is not published as a Docker image (ghcr.io/saleor/saleor:${config.saleorVersion}).`,
+            {
+              suggestion: `Pick a released version from https://github.com/saleor/saleor/releases, then run: ${command("init", "--local", "--name", config.name, "--saleor-version", "<version>")}`,
+            }
+          )
         )
-      )
-    : Effect.fail(failure);
+      : Effect.fail(failure);
+
+// Without a Docker engine nothing can be running: every store is stopped.
+const noEngine = (failure: { readonly message: string }) =>
+  Effect.as(notice(`${failure.message} Every store is stopped.`), false);
 
 const reassignPorts = (config: LocalConfig) =>
   Effect.gen(function* () {
@@ -225,7 +237,7 @@ const setUp = (
         "Downloading Saleor images (the first run can take several minutes)…",
         "Saleor images downloaded.",
         compose(["pull"]).pipe(
-          Effect.catchTag("CliFailure", explainPullFailure(config))
+          Effect.catchTag("IMAGE_PULL_FAILED", explainPullFailure(config))
         )
       );
     }
@@ -389,12 +401,10 @@ export const list = Effect.gen(function* () {
   // instead of failing, so a person can still see what they have.
   const engine = yield* checkDocker.pipe(
     Effect.as(true),
-    Effect.catchIf(
-      (error) =>
-        error.code === "DOCKER_NOT_RUNNING" || error.code === "DOCKER_MISSING",
-      (error) =>
-        Effect.as(notice(`${error.message} Every store is stopped.`), false)
-    )
+    Effect.catchTags({
+      DOCKER_MISSING: noEngine,
+      DOCKER_NOT_RUNNING: noEngine,
+    })
   );
 
   const stores = yield* Effect.forEach(names, (name) =>
