@@ -25,8 +25,8 @@ export interface Credential {
 export const schemeFor = (token: string): Credential["scheme"] =>
   token.split(".").length === 3 ? "Bearer" : "Token";
 
-const isFresh = (tokens: DeviceTokens) =>
-  tokens.accessExpiresAt - EXPIRY_SKEW_MS > Date.now();
+const isFresh = (tokens: DeviceTokens, now: number) =>
+  tokens.accessExpiresAt - EXPIRY_SKEW_MS > now;
 
 const loginCredential = (tokens: DeviceTokens): Credential => ({
   scheme: "Bearer",
@@ -125,7 +125,9 @@ export const SessionLive = Layer.effect(
         );
       }
 
-      if (isFresh(tokens)) {
+      const now = yield* Clock.currentTimeMillis;
+
+      if (isFresh(tokens, now)) {
         return loginCredential(tokens);
       }
 
@@ -142,7 +144,7 @@ export const SessionLive = Layer.effect(
               (latest): latest is DeviceTokens =>
                 latest !== undefined &&
                 latest.refreshToken !== tokens.refreshToken &&
-                isFresh(latest),
+                isFresh(latest, now),
               () => error
             )
           )
