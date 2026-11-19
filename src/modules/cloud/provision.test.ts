@@ -15,9 +15,11 @@ import {
 } from "./provision.ts";
 
 const ensureEnvironment = (input: EnvironmentInput) =>
-  Effect.flatMap(planEnvironment(input), (planned) =>
-    applyEnvironment(input, planned, deadlineIn(1))
-  );
+  Effect.gen(function* () {
+    const planned = yield* planEnvironment(input);
+
+    return yield* applyEnvironment(input, planned, yield* deadlineIn(1));
+  });
 
 const mockApi = (
   respond: (operation: { path: string; method: string }) => Schema.Json

@@ -500,7 +500,7 @@ export const applyEnvironment = (
     );
 
     // One heartbeat for the whole wait, however many tasks it spans.
-    const beat = heartbeat();
+    const beat = yield* heartbeat;
 
     if (created.task_id) {
       yield* waitForTask({

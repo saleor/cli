@@ -365,7 +365,7 @@ export const up = (options: LocalUpOptions) =>
 
         // Image downloads/migrations have their own Docker progress. The API wait budget
         // starts after the containers have been launched, so --timeout 0 still sets up.
-        const deadline = deadlineIn(options.timeout);
+        const deadline = yield* deadlineIn(options.timeout);
         yield* notice(`Waiting for the GraphQL API at ${graphqlUrl}…`);
 
         yield* untilApiAnswers(config, deadline);

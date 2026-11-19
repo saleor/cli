@@ -193,4 +193,6 @@ export const replaceData = (config: LocalConfig, folder: string) =>
 
 // Saleor answers again a few seconds after it is started; the restore is done then.
 export const waitForApi = (config: LocalConfig, timeout: number) =>
-  untilApiAnswers(config, deadlineIn(timeout));
+  Effect.flatMap(deadlineIn(timeout), (deadline) =>
+    untilApiAnswers(config, deadline)
+  );

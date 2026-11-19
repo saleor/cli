@@ -1,4 +1,4 @@
-import { Effect, Option, Schema } from "effect";
+import { Clock, Effect, Option, Schema } from "effect";
 import { spawn } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import os from "node:os";
@@ -148,7 +148,7 @@ const RUNNERS = {
   // Fixes continue the same session, so one session holds the whole draft.
   claude: (prompt: string, resume: string | undefined) =>
     Effect.gen(function* () {
-      const started = Date.now();
+      const started = yield* Clock.currentTimeMillis;
 
       const out = yield* run(
         "claude",
@@ -178,7 +178,8 @@ const RUNNERS = {
         session: {
           agent: "claude",
           costUsd: value.total_cost_usd,
-          durationMs: value.duration_ms ?? Date.now() - started,
+          durationMs:
+            value.duration_ms ?? (yield* Clock.currentTimeMillis) - started,
           id: value.session_id,
           model: mainModel(value.modelUsage),
           open:
@@ -192,7 +193,7 @@ const RUNNERS = {
     }),
   codex: (prompt: string, resume: string | undefined) =>
     Effect.gen(function* () {
-      const started = Date.now();
+      const started = yield* Clock.currentTimeMillis;
 
       const out = yield* run(
         "codex",
@@ -237,7 +238,7 @@ const RUNNERS = {
         session: {
           agent: "codex",
           costUsd: undefined,
-          durationMs: Date.now() - started,
+          durationMs: (yield* Clock.currentTimeMillis) - started,
           id: thread,
           model: codexModel(),
           open: thread === undefined ? undefined : `codex resume ${thread}`,

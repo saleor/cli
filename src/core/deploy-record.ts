@@ -1,4 +1,4 @@
-import { Effect, Option, Schema } from "effect";
+import { DateTime, Effect, Option, Schema } from "effect";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -39,24 +39,29 @@ export const fileHash = (file: string) =>
 
 // Records that the store `ref` matched `file` as it is now.
 export const recordDeploy = (file: string, ref: string) =>
-  Effect.sync(() => {
-    const hash = fileHash(file);
+  Effect.flatMap(DateTime.now, (now) =>
+    Effect.sync(() => {
+      const hash = fileHash(file);
 
-    if (hash === null) {
-      return;
-    }
+      if (hash === null) {
+        return;
+      }
 
-    const state = readState();
-    const key = path.resolve(file);
+      const state = readState();
+      const key = path.resolve(file);
 
-    const next: Deployments = {
-      ...state,
-      [key]: { ...state[key], [ref]: { at: new Date().toISOString(), hash } },
-    };
+      const next: Deployments = {
+        ...state,
+        [key]: {
+          ...state[key],
+          [ref]: { at: DateTime.formatIso(now), hash },
+        },
+      };
 
-    mkdirSync(path.dirname(stateFile()), { recursive: true });
-    writeFileSync(stateFile(), `${JSON.stringify(next, null, 2)}\n`);
-  });
+      mkdirSync(path.dirname(stateFile()), { recursive: true });
+      writeFileSync(stateFile(), `${JSON.stringify(next, null, 2)}\n`);
+    })
+  );
 
 export interface DeployRecord {
   readonly at: Date;

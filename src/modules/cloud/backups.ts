@@ -138,7 +138,7 @@ const add = (
       if (made.task_id !== null) {
         yield* notice(`Backing up environment "${env.name}" (${env.key})…`);
         yield* waitForTask({
-          deadline: deadlineIn(timeout),
+          deadline: yield* deadlineIn(timeout),
           label: "The backup",
           taskId: made.task_id,
         });
@@ -224,7 +224,7 @@ const restore = (
           `Restoring environment "${env.name}" (${env.key}) from "${backup.name}"…`
         );
         yield* waitForTask({
-          deadline: deadlineIn(timeout),
+          deadline: yield* deadlineIn(timeout),
           label: "The restore",
           taskId: started.task_id,
         });

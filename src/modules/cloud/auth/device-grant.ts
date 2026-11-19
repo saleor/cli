@@ -1,4 +1,4 @@
-import { Data, Duration, Effect, Match, Option, Schema } from "effect";
+import { Clock, Data, Duration, Effect, Match, Option, Schema } from "effect";
 import { converge, done, failWith, wait } from "../../../core/converge.ts";
 import { HttpClient, HttpClientRequest } from "effect/http";
 import { fail } from "../../../core/errors.ts";
@@ -116,7 +116,7 @@ export const requestDeviceCode = Effect.gen(function* () {
 
   const grant: PendingDeviceGrant = {
     deviceCode: parsed.device_code,
-    expiresAt: Date.now() + parsed.expires_in * 1000,
+    expiresAt: (yield* Clock.currentTimeMillis) + parsed.expires_in * 1000,
     intervalSeconds: parsed.interval ?? 5,
     userCode: parsed.user_code,
     verificationUri: parsed.verification_uri,
@@ -127,9 +127,12 @@ export const requestDeviceCode = Effect.gen(function* () {
     : grant;
 });
 
-const toTokens = (parsed: typeof TokenResponse.Type): DeviceTokens => {
+const toTokens = (
+  parsed: typeof TokenResponse.Type,
+  now: number
+): DeviceTokens => {
   const tokens: DeviceTokens = {
-    accessExpiresAt: Date.now() + parsed.expires_in * 1000,
+    accessExpiresAt: now + parsed.expires_in * 1000,
     accessToken: parsed.access_token,
     clientId: DEVICE_CLIENT_ID,
     refreshToken: parsed.refresh_token,
@@ -138,7 +141,7 @@ const toTokens = (parsed: typeof TokenResponse.Type): DeviceTokens => {
   return parsed.refresh_expires_in
     ? {
         ...tokens,
-        refreshExpiresAt: Date.now() + parsed.refresh_expires_in * 1000,
+        refreshExpiresAt: now + parsed.refresh_expires_in * 1000,
       }
     : tokens;
 };
@@ -228,7 +231,7 @@ export const decideGrant = GrantAnswer.$match({
 // Polls until the person approves, honouring `interval` and `slow_down`, and stops when
 // the code expires.
 export const pollForTokens = (grant: PendingDeviceGrant) =>
-  Effect.map(
+  Effect.flatMap(
     converge({
       // The person is acting in the browser; the notice already says it is waiting.
       beat: () => Effect.void,
@@ -246,7 +249,8 @@ export const pollForTokens = (grant: PendingDeviceGrant) =>
       timeout: () => Effect.fail(codeExpired()),
       waitFirst: true,
     }),
-    toTokens
+    (parsed) =>
+      Effect.map(Clock.currentTimeMillis, (now) => toTokens(parsed, now))
   );
 
 export const refreshTokens = (tokens: DeviceTokens) =>
@@ -279,5 +283,5 @@ export const refreshTokens = (tokens: DeviceTokens) =>
       )
     );
 
-    return toTokens(parsed);
+    return toTokens(parsed, yield* Clock.currentTimeMillis);
   });
