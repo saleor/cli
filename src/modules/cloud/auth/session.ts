@@ -136,14 +136,14 @@ export const SessionLive = Layer.effect(
         // Keycloak rotates refresh tokens, so when two CLI processes refresh at once
         // the slower one is refused. If the other process already stored new tokens,
         // use those instead of asking the person to log in again.
-        Effect.catchTag("CliFailure", (failure) =>
+        Effect.catch((error) =>
           loadTokens.pipe(
             Effect.filterOrFail(
               (latest): latest is DeviceTokens =>
                 latest !== undefined &&
                 latest.refreshToken !== tokens.refreshToken &&
                 isFresh(latest),
-              () => failure
+              () => error
             )
           )
         )

@@ -115,7 +115,7 @@ it("never writes outside the template, whatever an entry's path says", async () 
   const into = path.join(dir, "shop");
   const failure = await Effect.runPromise(Effect.flip(download(into)));
 
-  expect(failure.code).toBe("TEMPLATE_FAILED");
+  expect(failure._tag).toBe("TEMPLATE_FAILED");
   expect(readdirSync(dir)).toStrictEqual([]);
   expect(existsSync(path.join(path.dirname(dir), "escaped"))).toBe(false);
 });
@@ -127,7 +127,7 @@ it("reports a download the server refuses", async () => {
     Effect.flip(download(path.join(dir, "shop")))
   );
 
-  expect(failure.code).toBe("TEMPLATE_FAILED");
+  expect(failure._tag).toBe("TEMPLATE_FAILED");
   expect(failure.message).toContain("404");
   expect(directoryState(path.join(dir, "shop"))).toBe("absent");
 });

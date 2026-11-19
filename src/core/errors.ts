@@ -147,30 +147,43 @@ export const EXIT_CODE_MEANINGS: readonly {
   { code: ExitCode.Interrupted, meaning: "Interrupted (Ctrl+C)." },
 ];
 
-export class CliFailure extends Data.TaggedError("CliFailure")<{
-  readonly code: ErrorCode;
+// A failure is tagged with its error code, so code that recovers from one names it
+// with `Effect.catchTag("AUTH_REQUIRED", …)`, and the compiler drops that code from
+// the error type once it is handled. The tag is what `error.code` reports.
+// oxlint-disable-next-line unicorn/custom-error-definition, typescript/no-unnecessary-type-parameters -- The domain term is "failure", and Data.Error names it; the code parameter is the failure's tag, which catchTag narrows on.
+export class Failure<Code extends ErrorCode> extends Data.Error<{
+  readonly _tag: Code;
   readonly message: string;
   readonly suggestion?: string | undefined;
   readonly retry: boolean;
   readonly details?: unknown;
 }> {}
 
-export const exitCodeFor = (failure: CliFailure): ExitCode =>
-  ERRORS[failure.code].exitCode;
+// A failure with one of `Codes`: one member per code, so `catchTag` can pick one out
+// and the compiler can drop it once it is handled.
+export type CliFailureOf<Codes extends ErrorCode> = {
+  [Code in Codes]: Failure<Code>;
+}[Codes];
 
-export const fail = (
-  code: ErrorCode,
+// Any of the failures the CLI reports.
+export type CliFailure = CliFailureOf<ErrorCode>;
+
+export const exitCodeFor = (failure: CliFailure): ExitCode =>
+  ERRORS[failure._tag].exitCode;
+
+export const fail = <Code extends ErrorCode>(
+  code: Code,
   message: string,
   options: { suggestion?: string; retry?: boolean; details?: unknown } = {}
-) =>
-  new CliFailure({
-    code,
+): CliFailureOf<Code> =>
+  new Failure<Code>({
+    _tag: code,
     message,
     ...options,
     retry: options.retry ?? ERRORS[code].retry,
   });
 
-// Anything that is not a CliFailure is a bug in the CLI, not a user or Cloud problem.
+// Anything that is not a failure from `fail` is a bug in the CLI, not a user or Cloud problem.
 export const internalFailure = (cause: Cause.Cause<unknown>) =>
   fail(
     "INTERNAL_ERROR",

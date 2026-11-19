@@ -70,15 +70,11 @@ export const withLogin = <A, R>(
   effect: Effect.Effect<A, CliFailure, R>
 ) =>
   effect.pipe(
-    Effect.catchTag("CliFailure", (failure: CliFailure) =>
+    Effect.catchTag("AUTH_REQUIRED", (failure) =>
       Effect.gen(function* () {
         const { login } = source;
 
-        if (
-          failure.code !== "AUTH_REQUIRED" ||
-          login === undefined ||
-          !(yield* isInteractive)
-        ) {
+        if (login === undefined || !(yield* isInteractive)) {
           return yield* failure;
         }
 
@@ -104,22 +100,24 @@ const choicesOf = (source: StoreSource<never>) =>
         value: found.ref,
       }))
     ),
-    Effect.catchTag("CliFailure", (failure: CliFailure) => {
-      if (failure.code === "AUTH_REQUIRED" && source.login !== undefined) {
-        return Effect.succeed([
-          {
-            label: `Log in to ${source.label} to see its stores`,
-            value: `${LOGIN}${source.kind}`,
-          },
-        ]);
-      }
-
-      // One source failing (Cloud unreachable) still leaves the others to pick from.
-      return Effect.as(
-        notice(`Could not list ${source.label} stores: ${failure.message}`),
+    Effect.catchTag("AUTH_REQUIRED", (failure) =>
+      source.login === undefined
+        ? Effect.fail(failure)
+        : Effect.succeed([
+            {
+              label: `Log in to ${source.label} to see its stores`,
+              value: `${LOGIN}${source.kind}`,
+            },
+          ])
+    ),
+    // One source failing (Cloud unreachable) still leaves the others to pick from.
+    // oxlint-disable-next-line promise/prefer-await-to-then -- Effect.catch recovers from any failure of an Effect; there is no Promise here.
+    Effect.catch((error) =>
+      Effect.as(
+        notice(`Could not list ${source.label} stores: ${error.message}`),
         []
-      );
-    })
+      )
+    )
   );
 
 export interface ResolvedRef {

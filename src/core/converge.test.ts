@@ -62,7 +62,7 @@ it("fails with the decided failure", async () => {
     )
   );
 
-  expect(failure.code).toBe("TASK_FAILED");
+  expect(failure._tag).toBe("TASK_FAILED");
 });
 
 it("times out from the last state seen once the deadline has passed", async () => {

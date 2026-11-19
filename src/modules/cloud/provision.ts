@@ -572,7 +572,7 @@ export const deleteEnvironment = (
               )
         ),
         orDescribe,
-        Effect.catchIf((failure) => failure.code === "NOT_READY", busy)
+        Effect.catchTag("NOT_READY", busy)
       );
 
     const accepted = yield* converge({

@@ -345,7 +345,7 @@ const statusCommand = config.list({
               state: deployable === 0 ? "in sync" : "changes to deploy",
             };
           }).pipe(
-            Effect.catchTag("CliFailure", (failure) =>
+            Effect.catch((error) =>
               Effect.succeed({
                 deployable: 0,
                 environment: name,
@@ -353,7 +353,7 @@ const statusCommand = config.list({
                 ref,
                 saleorVersion: null,
                 skipped: 0,
-                state: `unknown: ${failure.code}`,
+                state: `unknown: ${error._tag}`,
               })
             )
           ),

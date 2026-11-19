@@ -1,10 +1,17 @@
 import { Context, Effect, Layer } from "effect";
 import { spawn } from "node:child_process";
-import { type CliFailure, fail } from "../../core/errors.ts";
+import { type CliFailureOf, fail } from "../../core/errors.ts";
 import { command } from "../../core/invocation.ts";
 
+// How running Docker can fail; callers can recover from each by its code.
+export type DockerFailure = CliFailureOf<
+  "DOCKER_FAILED" | "DOCKER_MISSING" | "IMAGE_PULL_FAILED" | "PORT_IN_USE"
+>;
+
 export interface DockerService {
-  readonly run: (args: readonly string[]) => Effect.Effect<string, CliFailure>;
+  readonly run: (
+    args: readonly string[]
+  ) => Effect.Effect<string, DockerFailure>;
 }
 
 export class Docker extends Context.Service<Docker, DockerService>()(
@@ -43,7 +50,7 @@ const dockerFailure = (
 };
 
 const run = (args: readonly string[]) =>
-  Effect.callback<string, CliFailure>((resume) => {
+  Effect.callback<string, DockerFailure>((resume) => {
     const child = spawn("docker", [...args], {
       stdio: ["ignore", "pipe", "pipe"],
     });
@@ -85,21 +92,27 @@ export const DockerLive = Layer.succeed(Docker, { run });
 
 export const checkDocker = Effect.gen(function* () {
   const docker = yield* Docker;
+
+  const notRunning = () =>
+    Effect.fail(
+      fail(
+        "DOCKER_NOT_RUNNING",
+        "Docker is installed but its engine is not responding.",
+        {
+          suggestion:
+            "Start your Docker engine (Docker Desktop, OrbStack, Colima…), then try again.",
+        }
+      )
+    );
+
+  // `docker version` reaches the engine; any failure but a missing Docker means the
+  // engine is not answering.
   yield* docker.run(["version", "--format", "{{.Server.Version}}"]).pipe(
-    Effect.catchTag("CliFailure", (error) =>
-      error.code === "DOCKER_MISSING"
-        ? Effect.fail(error)
-        : Effect.fail(
-            fail(
-              "DOCKER_NOT_RUNNING",
-              "Docker is installed but its engine is not responding.",
-              {
-                suggestion:
-                  "Start your Docker engine (Docker Desktop, OrbStack, Colima…), then try again.",
-              }
-            )
-          )
-    )
+    Effect.catchTags({
+      DOCKER_FAILED: notRunning,
+      IMAGE_PULL_FAILED: notRunning,
+      PORT_IN_USE: notRunning,
+    })
   );
   yield* docker.run(["compose", "version"]);
 });
