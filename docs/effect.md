@@ -19,17 +19,17 @@ Services are `Context.Service` classes, such as `Docker`, `SecretStore`, `CloudA
 
 ## 2. Failures
 
-`ERRORS` in `src/core/errors.ts` is the contract that scripts and agents branch on. It lists every error code with its exit code and retry semantics. `fail(code, message)` builds a failure tagged with that code, so the error type of an effect lists the codes it can fail with. Code that recovers from a failure names it:
+`ERRORS` in `src/core/errors.ts` is the contract that scripts and agents branch on. It lists every error code with its exit code and retry semantics. `fail(code, message)` builds a failure tagged with that code. Where a type is inferred, or a service narrows it, the error type lists the codes an effect can fail with. Signatures typed with `CliFailure` allow all of them. Code that recovers from a failure names it:
 
 ```ts
 session.credential.pipe(Effect.catchTag("AUTH_REQUIRED", () => Effect.succeedNone));
 ```
 
-Once a code is caught, the compiler drops it from the error type. `CliFailureOf<…>` names a set of codes. For example, `Docker.run` fails only with `DOCKER_FAILED`, `DOCKER_MISSING`, `IMAGE_PULL_FAILED` or `PORT_IN_USE`. Failures have no `code` property, and the lint rejects `failure._tag === "…"`, so `catchTag` is the only way to branch on a failure. `run` in `src/core/command.ts` renders the one failure envelope and sets the exit code.
+Once a code is caught, the compiler drops it from the error type. `CliFailureOf<…>` names a set of codes. For example, `Docker.run` fails only with `DOCKER_FAILED`, `DOCKER_MISSING`, `IMAGE_PULL_FAILED` or `PORT_IN_USE`. Failures have no `code` property, and the lint rejects `failure._tag === "…"`. Branch on a failure with `catchTag`, or with `Predicate.isTagged` where nothing is caught. `run` in `src/core/command.ts` renders the one failure envelope and sets the exit code.
 
 ## 3. Waiting
 
-Every wait on something the CLI doesn't control goes through `converge` (`src/core/converge.ts`), such as a Cloud task, a starting local store or a device login. Each round:
+Waits on things the CLI doesn't control go through `converge` (`src/core/converge.ts`): Cloud tasks, starting local stores, app installations and device logins. The one exception is the wait for an app to reload its `.env` (`src/modules/app/docker-host.ts`). Each round:
 
 1. `observe` reads the state.
 2. A pure `decide` function returns one of four steps:
