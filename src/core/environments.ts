@@ -295,17 +295,13 @@ const nameTarget = target({
 const nameInput = nameTarget.input({ creates: true, positional: true });
 
 const requireProject = Effect.suspend(() =>
-  Option.match(findProject(), {
-    onNone: () =>
-      Effect.fail(
-        fail(
-          "NOT_FOUND",
-          "Not in a project: there is no saleor.yml here or above.",
-          { suggestion: `Start one with: ${command("init")}` }
-        )
-      ),
-    onSome: (project: Project) => Effect.succeed(project),
-  })
+  Effect.fromOption(findProject(), () =>
+    fail(
+      "NOT_FOUND",
+      "Not in a project: there is no saleor.yml here or above.",
+      { suggestion: `Start one with: ${command("init")}` }
+    )
+  )
 );
 
 // A new environment starts as the project describes it: its configuration is applied

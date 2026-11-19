@@ -35,7 +35,7 @@ export const MenuAvailable = Context.Reference<Effect.Effect<boolean>>(
 export const MenuStatus = Context.Reference<Effect.Effect<string | undefined>>(
   "saleor/MenuStatus",
   {
-    defaultValue: () => Effect.succeed(undefined),
+    defaultValue: () => Effect.undefined,
   }
 );
 

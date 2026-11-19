@@ -17,7 +17,7 @@ const resolved: ResolvedStore = {
     state: "ready",
   }),
   source: {
-    find: () => Effect.succeed(Option.none()),
+    find: () => Effect.succeedNone,
     kind: "cloud",
     label: "Saleor Cloud",
     list: Effect.succeed([]),

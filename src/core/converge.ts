@@ -106,7 +106,7 @@ export const converge = <S, A, E, R>(spec: Convergence<S, A, E, R>) =>
         spec.decide(state),
         {
           Act: ({ run }) => Effect.as(run, Option.none<A>()),
-          Done: ({ value }) => Effect.succeed(Option.some(value)),
+          Done: ({ value }) => Effect.succeedSome(value),
           Fail: ({ failure }) => Effect.fail(failure),
           Wait: (step) => Effect.as(pause(state, step), Option.none<A>()),
         }

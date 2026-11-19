@@ -35,16 +35,16 @@ export interface AgentAnswer {
 }
 
 const ClaudeResult = Schema.Struct({
-  duration_ms: Schema.optional(Schema.Number),
+  duration_ms: Schema.optional(Schema.Finite),
   modelUsage: Schema.optional(
     Schema.Record(
       Schema.String,
-      Schema.Struct({ outputTokens: Schema.optional(Schema.Number) })
+      Schema.Struct({ outputTokens: Schema.optional(Schema.Finite) })
     )
   ),
   result: Schema.String,
   session_id: Schema.optional(Schema.String),
-  total_cost_usd: Schema.optional(Schema.Number),
+  total_cost_usd: Schema.optional(Schema.Finite),
 });
 
 // The model that wrote the answer: the one with the most output (Claude Code also
@@ -62,8 +62,8 @@ const CodexEvent = Schema.Struct({
   type: Schema.String,
   usage: Schema.optional(
     Schema.Struct({
-      input_tokens: Schema.optional(Schema.Number),
-      output_tokens: Schema.optional(Schema.Number),
+      input_tokens: Schema.optional(Schema.Finite),
+      output_tokens: Schema.optional(Schema.Finite),
     })
   ),
 });

@@ -73,15 +73,11 @@ const decodeVariables = Schema.decodeUnknownOption(
 
 export const variablesFrom = (input: Option.Option<string>) =>
   Option.match(input, {
-    onNone: () => Effect.succeed(undefined),
+    onNone: () => Effect.undefined,
     onSome: (raw) =>
-      Option.match(decodeVariables(raw), {
-        onNone: () =>
-          Effect.fail(
-            fail("USAGE_ERROR", "--variables must be a JSON object.", {
-              suggestion: `For example: --variables '{"first": 10}'`,
-            })
-          ),
-        onSome: (variables) => Effect.succeed(variables),
-      }),
+      Effect.fromOption(decodeVariables(raw), () =>
+        fail("USAGE_ERROR", "--variables must be a JSON object.", {
+          suggestion: `For example: --variables '{"first": 10}'`,
+        })
+      ),
   });

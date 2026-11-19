@@ -33,7 +33,7 @@ export const withBack = <A, E, R>(effect: Effect.Effect<A, E, R>) =>
 
     return yield* Effect.raceFirst(
       effect.pipe(
-        Effect.map(Option.some),
+        Effect.asSome,
         Effect.provideService(
           Back,
           Option.some(

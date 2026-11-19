@@ -207,7 +207,7 @@ export const storeData = <S extends Schema.Top>(
 ) =>
   storeQuery(client.store, { ...request, token: client.token }).pipe(
     Effect.flatMap((data) =>
-      Schema.decodeUnknownEffect(schema)(data).pipe(
+      Schema.decodeEffect(schema)(data).pipe(
         Effect.mapError(() => unexpectedAnswer(client.store))
       )
     )

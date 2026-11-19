@@ -379,7 +379,7 @@ const describeInstance = (config: LocalConfig) =>
   });
 
 export const list = Effect.gen(function* () {
-  const names = yield* listInstanceNames();
+  const names = yield* listInstanceNames;
 
   if (names.length === 0) {
     return [];

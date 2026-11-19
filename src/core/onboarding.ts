@@ -29,7 +29,7 @@ const completed = () => {
   try {
     return (
       existsSync(stateFile()) &&
-      Schema.decodeUnknownSync(Schema.Struct({ version: Schema.Number }))(
+      Schema.decodeUnknownSync(Schema.Struct({ version: Schema.Finite }))(
         JSON.parse(readFileSync(stateFile(), "utf-8"))
       ).version === 1
     );

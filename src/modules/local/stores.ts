@@ -36,16 +36,9 @@ const noInstance = (name: string) =>
 
 const configurationToken = (data: Parameters<typeof localStaffToken>[0]) =>
   Effect.flatMap(localStaffToken(data), (value) =>
-    Option.match(value, {
-      onNone: () =>
-        Effect.fail(
-          fail(
-            "STORE_AUTH_INVALID",
-            "No local admin credentials are available."
-          )
-        ),
-      onSome: Effect.succeed,
-    })
+    Effect.fromOption(value, () =>
+      fail("STORE_AUTH_INVALID", "No local admin credentials are available.")
+    )
   );
 
 // Starts an instance, or creates it from the project's definition when this checkout
