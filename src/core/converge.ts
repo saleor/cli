@@ -69,7 +69,7 @@ export interface Convergence<S, A, E, R> {
 
 export const converge = <S, A, E, R>(spec: Convergence<S, A, E, R>) =>
   Effect.gen(function* () {
-    const beat = spec.beat ?? heartbeat();
+    const beat = spec.beat ?? (yield* heartbeat);
     const said = new Set<string>();
     let interval = spec.interval ?? POLL;
 
@@ -82,7 +82,7 @@ export const converge = <S, A, E, R>(spec: Convergence<S, A, E, R>) =>
           interval = Duration.sum(interval, step.slowDownBy);
         }
 
-        if (isPast(spec.deadline)) {
+        if (yield* isPast(spec.deadline)) {
           return yield* spec.timeout(state);
         }
 

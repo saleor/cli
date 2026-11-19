@@ -223,7 +223,7 @@ const addCommand = app.ensure({
         { staff: true }
       );
 
-      const deadline = deadlineIn(input.timeout);
+      const deadline = yield* deadlineIn(input.timeout);
 
       if (Option.isNone(input.manifest)) {
         return addPlan(
@@ -463,7 +463,7 @@ const reinstallCommand = app.ensure({
       }
 
       yield* canReadManifest(client, manifestUrl);
-      const deadline = deadlineIn(input.timeout);
+      const deadline = yield* deadlineIn(input.timeout);
 
       const { copying, keys, metadata } = yield* metadataToCopy(
         client,

@@ -203,7 +203,7 @@ const scenario = async (ticked: readonly string[], apply = false) => {
       const planned = yield* planStoreApps(
         client,
         Option.none(),
-        deadlineIn(5)
+        yield* deadlineIn(5)
       );
 
       const done = apply ? yield* planned.apply : undefined;

@@ -102,12 +102,13 @@ const environmentPlan = (
     action: creating ? "create" : "reuse",
     apply: Effect.gen(function* () {
       const domainLabel = yield* domainLabelFor(input);
+      const deadline = yield* deadlineIn(timeout);
 
       // applyEnvironment returns only once the GraphQL API answered.
       const { created, environment: ready } = yield* applyEnvironment(
         { ...input, domainLabel },
         planned,
-        deadlineIn(timeout)
+        deadline
       );
 
       const details = describeEnvironment(input.organization, ready, true);

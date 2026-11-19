@@ -97,9 +97,12 @@ const remove = (id: string, { timeout }: { readonly timeout: number }) =>
 
     return {
       action: "delete",
-      apply: Effect.as(
-        deleteEnvironment(organization, env, deadlineIn(timeout)),
-        {}
+      // The wait budget starts once the deletion is confirmed, not when it is planned.
+      apply: deadlineIn(timeout).pipe(
+        Effect.flatMap((deadline) =>
+          deleteEnvironment(organization, env, deadline)
+        ),
+        Effect.as({})
       ),
       details,
       risk: "All its data is deleted. This cannot be undone.",
@@ -126,7 +129,7 @@ const populate = (environment: Store) =>
     if (started.task_id !== null) {
       yield* waitForTask({
         taskId: started.task_id,
-        deadline: deadlineIn(DEFAULT_WAIT_SECONDS),
+        deadline: yield* deadlineIn(DEFAULT_WAIT_SECONDS),
         label: "Loading sample data",
       });
     }

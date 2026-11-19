@@ -175,7 +175,7 @@ export const pointAtDocker = (
           );
         });
 
-        const deadline = deadlineIn(RELOAD_SECONDS);
+        const deadline = yield* deadlineIn(RELOAD_SECONDS);
 
         for (;;) {
           const manifest = yield* readManifest(manifestUrl);
@@ -184,7 +184,7 @@ export const pointAtDocker = (
             return;
           }
 
-          if (isPast(deadline)) {
+          if (yield* isPast(deadline)) {
             return yield* fail(
               "USAGE_ERROR",
               `The app still sends the store to ${manifest.tokenTargetUrl} after ${shown(file)} changed.`,
