@@ -122,4 +122,4 @@ See the [CLI reference](docs/reference.md) for automation and advanced options, 
 
 ## Development checks
 
-Run `pnpm check` for lint, types, and tests, or `pnpm test:e2e` to test the built CLI against mock Cloud and Saleor servers. See [testing](docs/testing.md) for CI coverage and its boundaries.
+Run `pnpm check` for lint, types, and tests, or `pnpm test:e2e` to test the built CLI against mock Cloud and Saleor servers. See [testing](docs/testing.md) for CI coverage and its boundaries. The code is written with Effect; [how the CLI uses Effect](docs/effect.md) names the patterns to read first.
