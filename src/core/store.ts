@@ -1,6 +1,7 @@
-import { Context, type Effect, type Option } from "effect";
+import { Context, Effect, type Option } from "effect";
 import type { Ensured, Planned } from "./action.ts";
-import type { CliFailure } from "./errors.ts";
+import { type CliFailure, fail } from "./errors.ts";
+import { kindOf } from "./ref.ts";
 
 // What a Saleor store looks like in command output, wherever it runs. Every command
 // that shows a store (a Cloud environment or a local one in Docker) returns these fields,
@@ -171,3 +172,25 @@ export class StoreSources extends Context.Service<
   StoreSources,
   readonly StoreSource<never>[]
 >()("saleor/StoreSources") {}
+
+export interface ResolvedStore {
+  readonly store: Store;
+  readonly source: StoreSource<never>;
+}
+
+// The source that runs the store with this ref.
+export const sourceFor = (ref: string) =>
+  Effect.gen(function* () {
+    const all = yield* StoreSources;
+    const kind = kindOf(ref);
+    const source = all.find((candidate) => candidate.kind === kind);
+
+    if (source === undefined) {
+      return yield* fail(
+        "USAGE_ERROR",
+        `"${ref}" is not a store ref: stores are ${all.map((each) => `${each.kind}:…`).join(" or ")}.`
+      );
+    }
+
+    return source;
+  });

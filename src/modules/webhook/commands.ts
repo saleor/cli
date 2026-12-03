@@ -5,12 +5,8 @@ import { result } from "../../core/command.ts";
 import { fail } from "../../core/errors.ts";
 import { option } from "../../core/inputs.ts";
 import { askText, isInteractive } from "../../core/interaction.ts";
-import type { Store } from "../../core/store.ts";
-import {
-  envInput,
-  type ResolvedStore,
-  resolveStore,
-} from "../../core/stores.ts";
+import type { Store, ResolvedStore } from "../../core/store.ts";
+import { envInput, resolveStore } from "../../core/stores.ts";
 import { command, recordAnswer } from "../../core/invocation.ts";
 import { notice } from "../../core/output.ts";
 import type { StoreClient } from "../../core/store-api.ts";

@@ -13,9 +13,9 @@ import { fail } from "../../core/errors.ts";
 import type { Given } from "../../core/target.ts";
 import { appChoices, appInput } from "./targets.ts";
 import { option } from "../../core/inputs.ts";
-import { envInput } from "../../core/stores.ts";
+import { envInput, connectStore } from "../../core/stores.ts";
 import { deadlineIn } from "../../core/readiness.ts";
-import { connectStore, type StoreClient } from "../../core/store-api.ts";
+import type { StoreClient } from "../../core/store-api.ts";
 import {
   appsOn,
   canReadManifest,

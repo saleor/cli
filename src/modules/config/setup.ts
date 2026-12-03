@@ -3,7 +3,7 @@ import { given } from "../../core/target.ts";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { option } from "../../core/inputs.ts";
-import { resolveStore } from "../../core/stores.ts";
+import { resolveStore, connectStore } from "../../core/stores.ts";
 import { askSelect, isInteractive } from "../../core/interaction.ts";
 import { command, recordAnswer } from "../../core/invocation.ts";
 import { notice, shown } from "../../core/output.ts";
@@ -40,11 +40,7 @@ import { reviewText, writeConfig } from "./file-output.ts";
 import { mergeConfig, NEW_STORE } from "./merge.ts";
 import { sampleConfiguration } from "./sample.ts";
 import { environmentName } from "./store.ts";
-import {
-  connectStore,
-  connectTo,
-  type StoreClient,
-} from "../../core/store-api.ts";
+import { connectTo, type StoreClient } from "../../core/store-api.ts";
 
 // A command run in the project folder, from where `init` ran.
 const inProject = (root: string, line: string) =>

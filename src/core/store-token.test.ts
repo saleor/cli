@@ -1,8 +1,7 @@
 import { Effect, Option } from "effect";
 import { afterEach, expect, it, vi } from "vitest";
-import { storeFrom } from "./store.ts";
+import { storeFrom, type ResolvedStore } from "./store.ts";
 import { OutputFlag } from "./output.ts";
-import type { ResolvedStore } from "./stores.ts";
 import { SecretStore } from "./secret-store.ts";
 import { storeToken, storeTokenKey } from "./store-token.ts";
 

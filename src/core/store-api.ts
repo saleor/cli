@@ -1,9 +1,7 @@
 import { Duration, Effect, Predicate, Schema } from "effect";
 import { HttpClient, HttpClientRequest } from "effect/http";
 import { type CliFailure, fail } from "./errors.ts";
-import type { Store } from "./store.ts";
-import { resolveStore, sourceFor } from "./stores.ts";
-import type { Given } from "./target.ts";
+import { sourceFor, type Store } from "./store.ts";
 import { storeToken, type StoreTokenOptions } from "./store-token.ts";
 
 // A store's own GraphQL API, for commands that talk to it directly rather than through
@@ -228,15 +226,6 @@ export const storeAnswers = (graphqlUrl: string) =>
     Effect.map((data) => data.shop !== undefined && data.shop !== null),
     Effect.orElseSucceed(() => false)
   );
-
-// The store named by `<env>` (or the project's, or a pick), and a token for its API.
-export const connectStore = (env: Given, options: StoreTokenOptions = {}) =>
-  Effect.gen(function* () {
-    const resolved = yield* resolveStore(env);
-    const { token } = yield* storeToken(resolved, options);
-
-    return { store: resolved.store, token } satisfies StoreClient;
-  });
 
 // The same for a store this command already has, such as one `init` just made.
 export const connectTo = (store: Store, options: StoreTokenOptions = {}) =>

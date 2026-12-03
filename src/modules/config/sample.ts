@@ -5,9 +5,9 @@ import { command } from "../../core/invocation.ts";
 import { notice, shown } from "../../core/output.ts";
 import type { Brief, SetupResult } from "../../core/setup.ts";
 import { connectTo } from "../../core/store-api.ts";
-import { sourceFor } from "../../core/stores.ts";
 import { pull } from "./engine.ts";
 import { writeConfig } from "./file-output.ts";
+import { sourceFor } from "../../core/store.ts";
 
 export const prepareSampleData = (made: SetupResult) =>
   Effect.gen(function* () {

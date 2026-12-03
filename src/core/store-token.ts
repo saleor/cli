@@ -1,8 +1,8 @@
 import { Effect, Option } from "effect";
 import { fail } from "./errors.ts";
-import type { ResolvedStore } from "./stores.ts";
 import { askConfirm, askText, isInteractive, required } from "./interaction.ts";
 import { SecretStore } from "./secret-store.ts";
+import type { ResolvedStore } from "./store.ts";
 
 // Credentials for a store's own GraphQL API, which are not the Cloud login. People
 // supply a store token as they do for Configurator today, usually an app token made in

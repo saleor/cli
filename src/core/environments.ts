@@ -14,8 +14,9 @@ import {
   StoreSources,
   type Lifecycle,
   type Started,
+  sourceFor,
 } from "./store.ts";
-import { envInput, resolveStoreRef, sourceFor, withLogin } from "./stores.ts";
+import { envInput, resolveStoreRef, withLogin } from "./stores.ts";
 import { command } from "./invocation.ts";
 import { notice } from "./output.ts";
 import { SecretStore } from "./secret-store.ts";
