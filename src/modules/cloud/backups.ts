@@ -1,16 +1,16 @@
 import { Effect, Option } from "effect";
-import type { Ensured, Planned } from "../../core/action.ts";
-import { envWord } from "../../core/env-word.ts";
-import { fail } from "../../core/errors.ts";
-import { command } from "../../core/invocation.ts";
-import { notice } from "../../core/output.ts";
-import { deadlineIn } from "../../core/readiness.ts";
+import type { Ensured, Planned } from "../../core/cli/action.ts";
+import { envWord } from "../../core/env/env-word.ts";
+import { fail } from "../../core/cli/errors.ts";
+import { command } from "../../core/cli/invocation.ts";
+import { notice } from "../../core/cli/output.ts";
+import { deadlineIn } from "../../core/cli/readiness.ts";
 import type {
   Backup,
   BackupAdded,
   BackupSource,
   Restored,
-} from "../../core/store.ts";
+} from "../../core/store/store.ts";
 import { CloudApi, orDescribe } from "./api/client.ts";
 import {
   type BackupResponse,

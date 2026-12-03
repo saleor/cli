@@ -1,22 +1,22 @@
 import { Effect, Option } from "effect";
-import { given } from "../../core/target.ts";
+import { given } from "../../core/cli/target.ts";
 import {
   defineActions,
   type Planned,
   type TargetRef,
-} from "../../core/action.ts";
-import { fail } from "../../core/errors.ts";
-import { argument, option } from "../../core/inputs.ts";
+} from "../../core/cli/action.ts";
+import { fail } from "../../core/cli/errors.ts";
+import { argument, option } from "../../core/cli/inputs.ts";
 import {
   askConfirm,
   askSelect,
   askText,
   isInteractive,
   required,
-} from "../../core/interaction.ts";
-import { command, recordAnswer } from "../../core/invocation.ts";
-import { notice, shown } from "../../core/output.ts";
-import { findProject } from "../../core/project.ts";
+} from "../../core/cli/interaction.ts";
+import { command, recordAnswer } from "../../core/cli/invocation.ts";
+import { notice, shown } from "../../core/cli/output.ts";
+import { findProject } from "../../core/project/project.ts";
 import { applyDeploy, deployedText, planDeploy } from "./deploying.ts";
 import { fileChanges, sentence } from "./describe.ts";
 import { chooseAgent, draftWith } from "./draft.ts";

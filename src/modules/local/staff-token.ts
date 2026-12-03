@@ -1,7 +1,7 @@
 import { Effect, Option, Schema } from "effect";
-import { fail } from "../../core/errors.ts";
-import { storeRequest } from "../../core/store-api.ts";
-import type { Store } from "../../core/store.ts";
+import { fail } from "../../core/cli/errors.ts";
+import { storeRequest } from "../../core/store/store-api.ts";
+import type { Store } from "../../core/store/store.ts";
 import { adminEmail, savedAdminPassword } from "./state.ts";
 
 const TokenCreate = Schema.Struct({

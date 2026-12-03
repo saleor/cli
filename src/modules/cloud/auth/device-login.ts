@@ -1,6 +1,6 @@
 import { Clock, DateTime, Effect } from "effect";
-import { openBrowser } from "../../../core/interaction.ts";
-import { notice } from "../../../core/output.ts";
+import { openBrowser } from "../../../core/cli/interaction.ts";
+import { notice } from "../../../core/cli/output.ts";
 import { pollForTokens, requestDeviceCode } from "./device-grant.ts";
 import { Session } from "./session.ts";
 

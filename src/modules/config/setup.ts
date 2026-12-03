@@ -1,30 +1,30 @@
 import { Effect, Option, Predicate } from "effect";
-import { given } from "../../core/target.ts";
+import { given } from "../../core/cli/target.ts";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
-import { option } from "../../core/inputs.ts";
-import { resolveStore, connectStore } from "../../core/stores.ts";
-import { askSelect, isInteractive } from "../../core/interaction.ts";
-import { command, recordAnswer } from "../../core/invocation.ts";
-import { notice, shown } from "../../core/output.ts";
-import { recordDeploy } from "../../core/deploy-record.ts";
-import { configuresOnCreate } from "../../core/manifest.ts";
+import { option } from "../../core/cli/inputs.ts";
+import { resolveStore, connectStore } from "../../core/env/stores.ts";
+import { askSelect, isInteractive } from "../../core/cli/interaction.ts";
+import { command, recordAnswer } from "../../core/cli/invocation.ts";
+import { notice, shown } from "../../core/cli/output.ts";
+import { recordDeploy } from "../../core/project/deploy-record.ts";
+import { configuresOnCreate } from "../../core/project/manifest.ts";
 import {
   configPath,
   projectAt,
   projectFolder,
   rememberEnvironment,
-} from "../../core/project.ts";
+} from "../../core/project/project.ts";
 import {
   type Brief,
   defineSetupExtension,
   type SetupResult,
-} from "../../core/setup.ts";
+} from "../../core/commands/setup.ts";
 import {
   applyConfiguration,
   configurationPending,
   hasConfiguration,
-} from "../../core/project-configuration.ts";
+} from "../../core/project/project-configuration.ts";
 import { fromAnswers } from "./blocks.ts";
 import { applyDeploy, counted, planDeploy } from "./deploying.ts";
 import { review } from "./describe.ts";
@@ -34,13 +34,13 @@ import {
   type AgentRun,
   type HeadlessAgent,
   installedHeadlessAgents,
-} from "../../core/agent-run.ts";
+} from "./agent-run.ts";
 import { pull } from "./engine.ts";
 import { reviewText, writeConfig } from "./file-output.ts";
 import { mergeConfig, NEW_STORE } from "./merge.ts";
 import { sampleConfiguration } from "./sample.ts";
 import { environmentName } from "./store.ts";
-import { connectTo, type StoreClient } from "../../core/store-api.ts";
+import { connectTo, type StoreClient } from "../../core/store/store-api.ts";
 
 // A command run in the project folder, from where `init` ran.
 const inProject = (root: string, line: string) =>

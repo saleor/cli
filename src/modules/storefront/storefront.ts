@@ -1,28 +1,32 @@
 import { Duration, Effect, Option, Schema } from "effect";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import type { TargetRef } from "../../core/action.ts";
-import { result } from "../../core/command.ts";
+import type { TargetRef } from "../../core/cli/action.ts";
+import { result } from "../../core/cli/command.ts";
 import {
   connectedRef,
   declares,
   parseEnv,
   setEnv,
-} from "../../core/env-file.ts";
-import { fail } from "../../core/errors.ts";
-import { isRunning, type Store, type StoreSource } from "../../core/store.ts";
-import { command } from "../../core/invocation.ts";
-import { columns, shown } from "../../core/output.ts";
-import { recordComponent } from "../../core/components.ts";
+} from "../../core/project/env-file.ts";
+import { fail } from "../../core/cli/errors.ts";
+import {
+  isRunning,
+  type Store,
+  type StoreSource,
+} from "../../core/store/store.ts";
+import { command } from "../../core/cli/invocation.ts";
+import { columns, shown } from "../../core/cli/output.ts";
+import { recordComponent } from "../../core/project/components.ts";
 import {
   type Downloaded,
   directoryState,
   downloadTemplate,
   finishCopy,
   template,
-} from "../../core/scaffold.ts";
-import { envWord } from "../../core/env-word.ts";
-import { storeRequest } from "../../core/store-api.ts";
+} from "../../core/project/scaffold.ts";
+import { envWord } from "../../core/env/env-word.ts";
+import { storeRequest } from "../../core/store/store-api.ts";
 
 // A storefront is the saleor/storefront template, downloaded as it is on `main`, with
 // its `.env` pointing at one store: the store's GraphQL API and a channel. The `.env`

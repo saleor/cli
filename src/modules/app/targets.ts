@@ -1,7 +1,7 @@
 import { Effect } from "effect";
-import { command } from "../../core/invocation.ts";
-import type { StoreClient } from "../../core/store-api.ts";
-import { type Given, target } from "../../core/target.ts";
+import { command } from "../../core/cli/invocation.ts";
+import type { StoreClient } from "../../core/store/store-api.ts";
+import { type Given, target } from "../../core/cli/target.ts";
 import type { InstalledApp } from "./store.ts";
 
 // An app installed on a store. Without --app, a person picks it from the store's

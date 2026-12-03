@@ -1,15 +1,15 @@
 import { Effect, Option } from "effect";
 import path from "node:path";
-import { askConfirm, isInteractive } from "../../core/interaction.ts";
-import { shown } from "../../core/output.ts";
-import { projectAt, projectFolder } from "../../core/project.ts";
+import { askConfirm, isInteractive } from "../../core/cli/interaction.ts";
+import { shown } from "../../core/cli/output.ts";
+import { projectAt, projectFolder } from "../../core/project/project.ts";
 import {
   type Downloaded,
   downloadTemplate,
   templateSource,
-} from "../../core/scaffold.ts";
-import { defineSetupExtension } from "../../core/setup.ts";
-import { type Given, named } from "../../core/target.ts";
+} from "../../core/project/scaffold.ts";
+import { defineSetupExtension } from "../../core/commands/setup.ts";
+import { type Given, named } from "../../core/cli/target.ts";
 import { optionalNewAppInput, resolveNewApp } from "./targets.ts";
 import {
   appIdentifier,

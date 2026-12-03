@@ -1,7 +1,7 @@
 import { Layer } from "effect";
 import { FetchHttpClient } from "effect/http";
-import { type CoreServices, defineModule } from "../../core/module.ts";
-import { SecretStoreLive } from "../../core/secret-store.ts";
+import { type CoreServices, defineModule } from "../../core/app/module.ts";
+import { SecretStoreLive } from "../../core/store/secret-store.ts";
 import { DockerLive } from "./docker.ts";
 import { localStores } from "./stores.ts";
 import { localSetup } from "./setup.ts";

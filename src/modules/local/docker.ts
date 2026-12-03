@@ -1,7 +1,7 @@
 import { Context, Effect, Layer } from "effect";
 import { spawn } from "node:child_process";
-import { type CliFailureOf, fail } from "../../core/errors.ts";
-import { command } from "../../core/invocation.ts";
+import { type CliFailureOf, fail } from "../../core/cli/errors.ts";
+import { command } from "../../core/cli/invocation.ts";
 
 // How running Docker can fail; callers can recover from each by its code.
 export type DockerFailure = CliFailureOf<

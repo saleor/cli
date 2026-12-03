@@ -1,7 +1,7 @@
 import { Duration, Effect, Schema } from "effect";
 import { HttpClient, HttpClientRequest } from "effect/http";
-import { fail } from "../../core/errors.ts";
-import type { Store } from "../../core/store.ts";
+import { fail } from "../../core/cli/errors.ts";
+import type { Store } from "../../core/store/store.ts";
 
 // The Saleor App Store: the list the Dashboard shows under Extensions, from
 // apps.saleor.io (the Dashboard's EXTENSIONS_API_URL). Only apps with a manifest URL

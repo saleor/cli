@@ -1,22 +1,26 @@
 import { Effect, Schema } from "effect";
-import { converge, done, wait } from "../../core/converge.ts";
+import { converge, done, wait } from "../../core/cli/converge.ts";
 import { rmSync } from "node:fs";
-import type { TargetRef } from "../../core/action.ts";
+import type { TargetRef } from "../../core/cli/action.ts";
 import {
   type CliFailure,
   type CliFailureOf,
   type Failure,
   fail,
-} from "../../core/errors.ts";
-import { type StoreState, storeFrom } from "../../core/store.ts";
+} from "../../core/cli/errors.ts";
+import { type StoreState, storeFrom } from "../../core/store/store.ts";
 import { localState } from "./store-state.ts";
-import { command } from "../../core/invocation.ts";
-import { withLock } from "../../core/lock.ts";
-import { notice, withProgress } from "../../core/output.ts";
-import { type Deadline, deadlineIn, notReady } from "../../core/readiness.ts";
-import { storeAnswers } from "../../core/store-api.ts";
-import { SecretStore } from "../../core/secret-store.ts";
-import { localRef } from "../../core/ref.ts";
+import { command } from "../../core/cli/invocation.ts";
+import { withLock } from "../../core/project/lock.ts";
+import { notice, withProgress } from "../../core/cli/output.ts";
+import {
+  type Deadline,
+  deadlineIn,
+  notReady,
+} from "../../core/cli/readiness.ts";
+import { storeAnswers } from "../../core/store/store-api.ts";
+import { SecretStore } from "../../core/store/secret-store.ts";
+import { localRef } from "../../core/store/ref.ts";
 import type { LocalConfig } from "./compose.ts";
 import { checkDocker, Docker } from "./docker.ts";
 import {

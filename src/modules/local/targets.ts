@@ -1,4 +1,4 @@
-import { target } from "../../core/target.ts";
+import { target } from "../../core/cli/target.ts";
 import { nameProblem } from "./state.ts";
 
 // The name `init --local --name` gives a new local store. A local store has no

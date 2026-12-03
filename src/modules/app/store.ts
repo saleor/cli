@@ -1,14 +1,14 @@
 import { Data, Effect, Schema } from "effect";
-import { converge, done, failWith, wait } from "../../core/converge.ts";
-import { fail } from "../../core/errors.ts";
-import { type Deadline, notReady } from "../../core/readiness.ts";
+import { converge, done, failWith, wait } from "../../core/cli/converge.ts";
+import { fail } from "../../core/cli/errors.ts";
+import { type Deadline, notReady } from "../../core/cli/readiness.ts";
 import {
   mutationRejected,
   MutationErrors,
   PermissionCodes,
   type StoreClient,
   storeData,
-} from "../../core/store-api.ts";
+} from "../../core/store/store-api.ts";
 
 // Apps installed on a store, through the store's own GraphQL API. Saleor installs an
 // app from its manifest URL in a background job: `appInstall` starts an installation,

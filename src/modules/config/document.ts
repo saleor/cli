@@ -1,5 +1,5 @@
 import { type Option, Predicate, Schema } from "effect";
-import { decodeYaml } from "../../core/yaml.ts";
+import { decodeYaml } from "../../core/cli/yaml.ts";
 
 // A config.yml as the CLI handles it: JSON-shaped data whose meaning (Configurator's
 // schema) is the engine's to check. YAML becomes a document here, at the boundary;

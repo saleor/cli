@@ -1,13 +1,13 @@
 import { Effect } from "effect";
-import { recordDeploy } from "../../core/deploy-record.ts";
-import { fail } from "../../core/errors.ts";
-import { command } from "../../core/invocation.ts";
-import { notice, shown } from "../../core/output.ts";
-import type { Brief, SetupResult } from "../../core/setup.ts";
-import { connectTo } from "../../core/store-api.ts";
+import { recordDeploy } from "../../core/project/deploy-record.ts";
+import { fail } from "../../core/cli/errors.ts";
+import { command } from "../../core/cli/invocation.ts";
+import { notice, shown } from "../../core/cli/output.ts";
+import type { Brief, SetupResult } from "../../core/commands/setup.ts";
+import { connectTo } from "../../core/store/store-api.ts";
 import { pull } from "./engine.ts";
 import { writeConfig } from "./file-output.ts";
-import { sourceFor } from "../../core/store.ts";
+import { sourceFor } from "../../core/store/store.ts";
 
 export const prepareSampleData = (made: SetupResult) =>
   Effect.gen(function* () {

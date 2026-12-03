@@ -1,7 +1,7 @@
 import { Layer } from "effect";
 import { FetchHttpClient } from "effect/http";
-import { type CoreServices, defineModule } from "../../core/module.ts";
-import { SecretStoreLive } from "../../core/secret-store.ts";
+import { type CoreServices, defineModule } from "../../core/app/module.ts";
+import { SecretStoreLive } from "../../core/store/secret-store.ts";
 import { CloudApiLive } from "./api/client.ts";
 import { account, sessionLayer } from "./auth/logged-in.ts";
 import { login } from "./commands/login.ts";

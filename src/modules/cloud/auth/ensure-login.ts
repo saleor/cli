@@ -1,6 +1,6 @@
 import { Effect } from "effect";
-import { askConfirm, isInteractive } from "../../../core/interaction.ts";
-import { notice } from "../../../core/output.ts";
+import { askConfirm, isInteractive } from "../../../core/cli/interaction.ts";
+import { notice } from "../../../core/cli/output.ts";
 import { currentUser } from "./current-user.ts";
 import { deviceLogin } from "./device-login.ts";
 import { Session } from "./session.ts";

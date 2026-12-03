@@ -3,9 +3,9 @@ import {
   defineActions,
   type Planned,
   type TargetRef,
-} from "../../core/action.ts";
-import type { Store } from "../../core/store.ts";
-import { envInput } from "../../core/stores.ts";
+} from "../../core/cli/action.ts";
+import type { Store } from "../../core/store/store.ts";
+import { envInput } from "../../core/env/stores.ts";
 import {
   applyDeploy,
   counted,
@@ -21,7 +21,7 @@ import {
   filesShown,
   remember,
 } from "./store.ts";
-import { shown } from "../../core/output.ts";
+import { shown } from "../../core/cli/output.ts";
 
 // `config deploy`: every file the project deploys, one after another, as one plan.
 

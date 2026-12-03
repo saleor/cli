@@ -1,13 +1,17 @@
 import { Effect, Option } from "effect";
 import { Command } from "effect/cli";
-import { defineActions, defineGroup, type Planned } from "../../core/action.ts";
-import { result } from "../../core/command.ts";
-import { fail } from "../../core/errors.ts";
-import { option } from "../../core/inputs.ts";
-import { envInput, resolveStore } from "../../core/stores.ts";
-import { isInteractive } from "../../core/interaction.ts";
-import { MenuAvailable } from "../../core/menu.ts";
-import { notice, shown } from "../../core/output.ts";
+import {
+  defineActions,
+  defineGroup,
+  type Planned,
+} from "../../core/cli/action.ts";
+import { result } from "../../core/cli/command.ts";
+import { fail } from "../../core/cli/errors.ts";
+import { option } from "../../core/cli/inputs.ts";
+import { envInput, resolveStore } from "../../core/env/stores.ts";
+import { isInteractive } from "../../core/cli/interaction.ts";
+import { MenuAvailable } from "../../core/cli/menu.ts";
+import { notice, shown } from "../../core/cli/output.ts";
 import { storefrontFolder } from "./project.ts";
 import {
   connectedElsewhere,

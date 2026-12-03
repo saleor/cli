@@ -6,20 +6,20 @@ import {
   writeFileSync,
 } from "node:fs";
 import path from "node:path";
-import { result } from "../../core/command.ts";
-import { recordComponent } from "../../core/components.ts";
-import { fail } from "../../core/errors.ts";
-import { command } from "../../core/invocation.ts";
-import { columns, shown } from "../../core/output.ts";
-import { slugify } from "../../core/names.ts";
-import { findProject } from "../../core/project.ts";
+import { result } from "../../core/cli/command.ts";
+import { recordComponent } from "../../core/project/components.ts";
+import { fail } from "../../core/cli/errors.ts";
+import { command } from "../../core/cli/invocation.ts";
+import { columns, shown } from "../../core/cli/output.ts";
+import { slugify } from "../../core/project/names.ts";
+import { findProject } from "../../core/project/project.ts";
 import {
   type Downloaded,
   directoryState,
   downloadTemplate,
   finishCopy,
   template,
-} from "../../core/scaffold.ts";
+} from "../../core/project/scaffold.ts";
 
 // An app of your own is saleor/saleor-app-template, downloaded as it is on `main`, in
 // the project's apps/<name> folder, listed in saleor.yml as a component of kind

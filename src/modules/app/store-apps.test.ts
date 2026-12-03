@@ -3,11 +3,11 @@ import { FetchHttpClient } from "effect/http";
 import { createServer, type Server } from "node:http";
 import { text } from "node:stream/consumers";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import { storeFrom } from "../../core/store.ts";
-import { Prompts } from "../../core/interaction.ts";
-import { ActionContext, type Answer } from "../../core/invocation.ts";
-import { OutputFlag } from "../../core/output.ts";
-import { deadlineIn } from "../../core/readiness.ts";
+import { storeFrom } from "../../core/store/store.ts";
+import { Prompts } from "../../core/cli/interaction.ts";
+import { ActionContext, type Answer } from "../../core/cli/invocation.ts";
+import { OutputFlag } from "../../core/cli/output.ts";
+import { deadlineIn } from "../../core/cli/readiness.ts";
 import { planStoreApps } from "./store-apps.ts";
 
 // The App Store list at a terminal: ticked apps are installed, unticked installed ones
