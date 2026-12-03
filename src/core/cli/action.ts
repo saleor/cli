@@ -2,15 +2,11 @@ import { Context, Effect, Option, Predicate, type Schema } from "effect";
 import { Command } from "effect/cli";
 import { type CommandResult, result, run } from "./command.ts";
 import { type CliFailure, fail } from "./errors.ts";
-import {
-  type Input,
-  type InputInfo,
-  type InputValue,
-  option,
-} from "./inputs.ts";
+import { type Input, type InputInfo, option } from "./inputs.ts";
 import { askConfirm, isInteractive, openBrowser } from "./interaction.ts";
 import { ActionContext, type ActionKind, rerunCommand } from "./invocation.ts";
 import { columns, notice } from "./output.ts";
+import type { InputValue } from "./target.ts";
 
 // Every command is an action of one kind (see ActionKind), declared with the definers
 // below. The kind is the policy: which flags exist, whether `--dry-run` previews it,

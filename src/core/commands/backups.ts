@@ -8,7 +8,6 @@ import {
   type Planned,
 } from "../cli/action.ts";
 import { type CliFailure, fail } from "../cli/errors.ts";
-import type { Choice } from "../cli/interaction.ts";
 import { command } from "../cli/invocation.ts";
 import { SecretStore } from "../store/secret-store.ts";
 import type { Backup, Restored, StoreSource } from "../store/store.ts";
@@ -16,6 +15,7 @@ import { storeTokenKey } from "../store/store-token.ts";
 import { envInput, resolveStoreRef, withLogin } from "../env/stores.ts";
 import { type Given, target } from "../cli/target.ts";
 import { envWord } from "../env/env-word.ts";
+import type { Choice } from "../cli/menu-prompt.ts";
 
 // `saleor backup`: copies of a store's data, kept where the store runs, and restoring
 // a store from one. Like `env`, the commands are the same for every store and hand

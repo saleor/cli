@@ -2,7 +2,6 @@ import { Effect, Option } from "effect";
 import type { TargetRef } from "../../core/cli/action.ts";
 import { fail } from "../../core/cli/errors.ts";
 import { type StoreState, storeFrom } from "../../core/store/store.ts";
-import type { Choice } from "../../core/cli/interaction.ts";
 import { CloudApi, orDescribe } from "./api/client.ts";
 import {
   type EnvironmentResponse,
@@ -12,6 +11,7 @@ import {
   listOrganizations as listOrganizationsOperation,
 } from "./api/contract.ts";
 import { cloudRef } from "../../core/store/ref.ts";
+import type { Choice } from "../../core/cli/menu-prompt.ts";
 
 export type CloudProject = ListProjectResponse;
 

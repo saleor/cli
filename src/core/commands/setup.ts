@@ -1,5 +1,10 @@
 import { Context, Effect, Option, Predicate, type Schema } from "effect";
-import { isGiven, named } from "../cli/target.ts";
+import {
+  isGiven,
+  named,
+  type InputValue,
+  type InputValues,
+} from "../cli/target.ts";
 import {
   changes,
   defineActions,
@@ -11,12 +16,7 @@ import {
 } from "../cli/action.ts";
 import { result } from "../cli/command.ts";
 import { type CliFailure, fail } from "../cli/errors.ts";
-import {
-  type Input,
-  type InputValue,
-  type InputValues,
-  option,
-} from "../cli/inputs.ts";
+import { type Input, option } from "../cli/inputs.ts";
 import type { Store } from "../store/store.ts";
 import { askSelect, isInteractive } from "../cli/interaction.ts";
 import { command, recordAnswer } from "../cli/invocation.ts";

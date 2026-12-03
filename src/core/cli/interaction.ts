@@ -10,7 +10,7 @@ import { Flag, GlobalFlag } from "effect/cli";
 import { spawn } from "node:child_process";
 import { emitKeypressEvents } from "node:readline";
 import { ActionContext } from "./invocation.ts";
-import { menuPrompt } from "./menu-prompt.ts";
+import { type Choice, menuPrompt } from "./menu-prompt.ts";
 import { BACK, canGoBack, goBack } from "./navigation.ts";
 import { currentOutputFormat, detectAgent } from "./output.ts";
 
@@ -55,12 +55,6 @@ export const isInteractive = Effect.gen(function* () {
     !process.env.CI
   );
 });
-
-export interface Choice<A extends string> {
-  readonly hint?: string;
-  readonly label: string;
-  readonly value: A;
-}
 
 // Prompt operations as a service so tests can script the answers. `back` says whether
 // Escape leads anywhere; when it does, a prompt answers BACK to it.

@@ -8,7 +8,7 @@ import {
   type RemoveResult,
 } from "../cli/action.ts";
 import { fail } from "../cli/errors.ts";
-import { type Input, type InputValue, option } from "../cli/inputs.ts";
+import { type Input, option } from "../cli/inputs.ts";
 import {
   type StoreSource,
   StoreSources,
@@ -29,7 +29,7 @@ import {
   type Project,
 } from "../project/project.ts";
 import { providerChoice, type SetupProvider } from "./setup.ts";
-import { given, isGiven, target } from "../cli/target.ts";
+import { given, isGiven, target, type InputValue } from "../cli/target.ts";
 import {
   applyConfiguration,
   configurationPending,
