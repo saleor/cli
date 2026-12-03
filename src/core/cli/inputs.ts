@@ -1,7 +1,6 @@
 import { type Option, Schema } from "effect";
 import { Argument, Flag } from "effect/cli";
 import type { ActionKind } from "./invocation.ts";
-import type { Given } from "./target.ts";
 
 // Every flag and argument of a command is declared through these builders. An input
 // carries what `saleor commands --json` publishes about it (its default and the
@@ -10,14 +9,6 @@ import type { Given } from "./target.ts";
 // per kind: a deletion never reads its target from the environment.
 
 export type InputDefault = string | number | boolean;
-
-// What a parsed input holds: an optional value, a value with a default, or what was
-// given for a target, which only the target resolves (see target.ts).
-export type InputValue = Option.Option<string> | InputDefault | Given;
-
-// Parsed inputs, by key, where the keys are only known at run time (`init` combines
-// every provider's inputs).
-export type InputValues = Readonly<Record<string, InputValue>>;
 
 export interface InputInfo {
   readonly default?: InputDefault;

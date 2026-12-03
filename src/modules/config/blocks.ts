@@ -11,21 +11,7 @@ import {
 // configuration the engine accepts (a test deploys every combination's checks). They
 // replace Configurator's recipes, which no longer pass its own checks.
 
-import type { Document } from "./document.ts";
-
-type Entry = Document;
-
-export interface Fragment {
-  readonly categories?: readonly Entry[];
-  readonly channels?: readonly Entry[];
-  readonly collections?: readonly Entry[];
-  readonly menus?: readonly Entry[];
-  readonly productAttributes?: readonly Entry[];
-  readonly products?: readonly Entry[];
-  readonly productTypes?: readonly Entry[];
-  readonly shippingZones?: readonly Entry[];
-  readonly warehouses?: readonly Entry[];
-}
+import type { Document, Fragment } from "./document.ts";
 
 // ── Regions: a channel, a warehouse and a shipping zone each ─────────────
 

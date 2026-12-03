@@ -7,7 +7,7 @@ import {
   type ResolvedStore,
   sourceFor,
 } from "../store/store.ts";
-import { askConfirm, type Choice, isInteractive } from "../cli/interaction.ts";
+import { askConfirm, isInteractive } from "../cli/interaction.ts";
 import { command } from "../cli/invocation.ts";
 import { notice } from "../cli/output.ts";
 import { type Given, target } from "../cli/target.ts";
@@ -20,6 +20,7 @@ import {
 import { idOf } from "../store/ref.ts";
 import type { StoreClient } from "../store/store-api.ts";
 import { storeToken, type StoreTokenOptions } from "../store/store-token.ts";
+import type { Choice } from "../cli/menu-prompt.ts";
 
 // Every command that acts on a store takes it as `<env>`: a name from saleor.yml or a
 // ref, `cloud:<org>/<env key>` or `local:<name>`, the same `ref` every command prints.

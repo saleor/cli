@@ -16,7 +16,6 @@ import {
   askConfirm,
   askSelect,
   askText,
-  type Choice,
   isInteractive,
 } from "../../core/cli/interaction.ts";
 import { notice } from "../../core/cli/output.ts";
@@ -31,6 +30,7 @@ import { type Document, parseYamlDocument } from "./document.ts";
 import { validateFile } from "./engine.ts";
 import { GUIDE } from "./guide.ts";
 import { mergeConfig, orderDocumentLike } from "./merge.ts";
+import type { Choice } from "../../core/cli/menu-prompt.ts";
 
 // Who writes a configuration from plain words. An agent running the CLI writes it
 // itself, guided by `saleor config guide`. A person gets it written by a coding agent

@@ -38,3 +38,16 @@ export const identity = (entry: Document) => {
 
 export const nameOf = (entry: Document) =>
   textOf(entry.name) ?? textOf(entry.slug) ?? "?";
+
+// Entries for some of config.yml's sections, which add up to a configuration.
+export interface Fragment {
+  readonly categories?: readonly Document[];
+  readonly channels?: readonly Document[];
+  readonly collections?: readonly Document[];
+  readonly menus?: readonly Document[];
+  readonly productAttributes?: readonly Document[];
+  readonly products?: readonly Document[];
+  readonly productTypes?: readonly Document[];
+  readonly shippingZones?: readonly Document[];
+  readonly warehouses?: readonly Document[];
+}

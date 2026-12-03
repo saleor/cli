@@ -9,8 +9,14 @@ import {
 } from "@clack/prompts";
 import type { Readable, Writable } from "node:stream";
 import { styleText } from "node:util";
-import type { Choice } from "./interaction.ts";
 import { BACK } from "./navigation.ts";
+
+// One option in a list a person picks from.
+export interface Choice<A extends string> {
+  readonly hint?: string;
+  readonly label: string;
+  readonly value: A;
+}
 
 interface MenuPromptOptions {
   readonly back: boolean;

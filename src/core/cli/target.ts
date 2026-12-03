@@ -1,16 +1,11 @@
 import { Effect, Option, Predicate } from "effect";
 import { Argument, Flag } from "effect/cli";
 import { type CliFailure, fail } from "./errors.ts";
-import type { Input, InputValue } from "./inputs.ts";
-import {
-  askSelect,
-  askText,
-  type Choice,
-  isInteractive,
-  required,
-} from "./interaction.ts";
+import type { Input, InputDefault } from "./inputs.ts";
+import { askSelect, askText, isInteractive, required } from "./interaction.ts";
 import { ActionContext, type ActionKind, recordAnswer } from "./invocation.ts";
 import { detectAgent } from "./output.ts";
+import type { Choice } from "./menu-prompt.ts";
 
 // Every resource a command acts on (an organization, a project, an environment, a
 // local store) is a target, and every target is resolved the same way:
@@ -42,6 +37,14 @@ export interface Given {
 export const given = (value?: string): Given => ({
   [TYPED]: Option.fromUndefinedOr(value),
 });
+
+// What a parsed input holds: an optional value, a value with a default, or what was
+// given for a target, which only the target resolves.
+export type InputValue = Option.Option<string> | InputDefault | Given;
+
+// Parsed inputs, by key, where the keys are only known at run time (`init` combines
+// every provider's inputs).
+export type InputValues = Readonly<Record<string, InputValue>>;
 
 export const isGiven = (value: InputValue | undefined): value is Given =>
   Predicate.hasProperty(value, TYPED);
