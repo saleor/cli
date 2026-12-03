@@ -1,8 +1,8 @@
 import { Effect } from "effect";
 import { Command } from "effect/cli";
-import { defineActions } from "../../../core/action.ts";
-import { result } from "../../../core/command.ts";
-import { HideFromMenu } from "../../../core/menu.ts";
+import { defineActions } from "../../../core/cli/action.ts";
+import { result } from "../../../core/cli/command.ts";
+import { HideFromMenu } from "../../../core/cli/menu.ts";
 import { Session } from "../auth/session.ts";
 
 export const logout = defineActions()

@@ -3,9 +3,9 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { expect, it, vi } from "vitest";
-import { StoreSources } from "../../core/store.ts";
-import { OutputFlag } from "../../core/output.ts";
-import { SecretStore } from "../../core/secret-store.ts";
+import { StoreSources } from "../../core/store/store.ts";
+import { OutputFlag } from "../../core/cli/output.ts";
+import { SecretStore } from "../../core/store/secret-store.ts";
 import { prepareSampleData, sampleConfiguration } from "./setup.ts";
 
 it.each([true, false])(

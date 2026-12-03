@@ -9,8 +9,8 @@ import {
   Schema,
 } from "effect";
 import { HttpClient, HttpClientRequest } from "effect/http";
-import { type CliFailure, fail } from "../../../core/errors.ts";
-import { command } from "../../../core/invocation.ts";
+import { type CliFailure, fail } from "../../../core/cli/errors.ts";
+import { command } from "../../../core/cli/invocation.ts";
 import { Session } from "../auth/session.ts";
 import { listOrganizations } from "./contract.ts";
 import { ApiStatusError } from "./status-error.ts";

@@ -1,8 +1,8 @@
 import { Clock, Data, Duration, Effect, Match, Option, Schema } from "effect";
-import { converge, done, failWith, wait } from "../../../core/converge.ts";
+import { converge, done, failWith, wait } from "../../../core/cli/converge.ts";
 import { HttpClient, HttpClientRequest } from "effect/http";
-import { fail } from "../../../core/errors.ts";
-import { command } from "../../../core/invocation.ts";
+import { fail } from "../../../core/cli/errors.ts";
+import { command } from "../../../core/cli/invocation.ts";
 
 const TRAILING_SLASHES = /\/+$/;
 

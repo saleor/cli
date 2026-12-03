@@ -1,14 +1,20 @@
 import { Data, Effect, Option } from "effect";
-import { act, converge, done, failWith, wait } from "../../core/converge.ts";
-import { type CliFailure, fail } from "../../core/errors.ts";
-import { notice } from "../../core/output.ts";
+import {
+  act,
+  converge,
+  done,
+  failWith,
+  wait,
+} from "../../core/cli/converge.ts";
+import { type CliFailure, fail } from "../../core/cli/errors.ts";
+import { notice } from "../../core/cli/output.ts";
 import {
   type Deadline,
   type Heartbeat,
   heartbeat,
   notReady,
-} from "../../core/readiness.ts";
-import { storeAnswers } from "../../core/store-api.ts";
+} from "../../core/cli/readiness.ts";
+import { storeAnswers } from "../../core/store/store-api.ts";
 import { CloudApi, orDescribe } from "./api/client.ts";
 import {
   listEnvironmentTaskLists,

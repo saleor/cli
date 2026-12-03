@@ -6,8 +6,8 @@ import {
   PermissionCodes,
   type StoreClient,
   storeData,
-} from "../../core/store-api.ts";
-import { grantablePermissions } from "../../core/store-apps.ts";
+} from "../../core/store/store-api.ts";
+import { grantablePermissions } from "../../core/store/store-apps.ts";
 
 // The temporary app a listener subscribes through. Saleor delivers webhooks to apps,
 // so `webhook listen` makes one, gives it what the token's owner may grant, and

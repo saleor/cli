@@ -1,7 +1,7 @@
 import { Effect } from "effect";
 import { writeFileSync } from "node:fs";
 import { stringify } from "yaml";
-import { fail } from "../../core/errors.ts";
+import { fail } from "../../core/cli/errors.ts";
 import { review } from "./describe.ts";
 import type { Document } from "./document.ts";
 

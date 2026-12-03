@@ -10,16 +10,16 @@ import {
 } from "node:fs";
 import net from "node:net";
 import path from "node:path";
-import { fail } from "../../core/errors.ts";
-import { command } from "../../core/invocation.ts";
-import { configDir, SecretStore } from "../../core/secret-store.ts";
-import { envWord } from "../../core/env-word.ts";
+import { fail } from "../../core/cli/errors.ts";
+import { command } from "../../core/cli/invocation.ts";
+import { configDir, SecretStore } from "../../core/store/secret-store.ts";
+import { envWord } from "../../core/env/env-word.ts";
 import {
   composeTemplate,
   type LocalConfig,
   SALEOR_VERSION,
 } from "./compose.ts";
-import { localRef } from "../../core/ref.ts";
+import { localRef } from "../../core/store/ref.ts";
 
 const NAME_PATTERN = /^[a-z][a-z0-9-]{0,39}$/;
 const VERSION_PATTERN = /^\d+\.\d+\.\d+$/;

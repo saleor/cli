@@ -1,8 +1,8 @@
 import { Clock, Context, Effect, Layer, Schema } from "effect";
 import type { HttpClient } from "effect/http";
-import { type CliFailure, fail } from "../../../core/errors.ts";
-import { command } from "../../../core/invocation.ts";
-import { SecretStore } from "../../../core/secret-store.ts";
+import { type CliFailure, fail } from "../../../core/cli/errors.ts";
+import { command } from "../../../core/cli/invocation.ts";
+import { SecretStore } from "../../../core/store/secret-store.ts";
 import {
   DeviceTokens,
   PendingDeviceGrant,

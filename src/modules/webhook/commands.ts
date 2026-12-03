@@ -1,21 +1,17 @@
 import { Effect, Option } from "effect";
 import { readFileSync } from "node:fs";
-import { defineActions, defineGroup } from "../../core/action.ts";
-import { result } from "../../core/command.ts";
-import { fail } from "../../core/errors.ts";
-import { option } from "../../core/inputs.ts";
-import { askText, isInteractive } from "../../core/interaction.ts";
-import type { Store } from "../../core/store.ts";
-import {
-  envInput,
-  type ResolvedStore,
-  resolveStore,
-} from "../../core/stores.ts";
-import { command, recordAnswer } from "../../core/invocation.ts";
-import { notice } from "../../core/output.ts";
-import type { StoreClient } from "../../core/store-api.ts";
-import { storeToken } from "../../core/store-token.ts";
-import { deleteApp } from "../../core/store-apps.ts";
+import { defineActions, defineGroup } from "../../core/cli/action.ts";
+import { result } from "../../core/cli/command.ts";
+import { fail } from "../../core/cli/errors.ts";
+import { option } from "../../core/cli/inputs.ts";
+import { askText, isInteractive } from "../../core/cli/interaction.ts";
+import type { Store, ResolvedStore } from "../../core/store/store.ts";
+import { envInput, resolveStore } from "../../core/env/stores.ts";
+import { command, recordAnswer } from "../../core/cli/invocation.ts";
+import { notice } from "../../core/cli/output.ts";
+import type { StoreClient } from "../../core/store/store-api.ts";
+import { storeToken } from "../../core/store/store-token.ts";
+import { deleteApp } from "../../core/store/store-apps.ts";
 import { createApp, subscribe } from "./app.ts";
 import { listen } from "./listener.ts";
 import { receiveUntil, showDelivery, untilCtrlC } from "./stream.ts";

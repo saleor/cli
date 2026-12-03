@@ -1,6 +1,6 @@
 import { Effect, Option, Schema } from "effect";
 import { describe, expect, it } from "vitest";
-import { fail } from "../../core/errors.ts";
+import { fail } from "../../core/cli/errors.ts";
 import { EnvironmentResponse } from "./api/contract.ts";
 import samples from "./api/fixtures/cloud-samples.json" with { type: "json" };
 import { classifyGrantAnswer, decideGrant } from "./auth/device-grant.ts";

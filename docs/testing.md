@@ -12,7 +12,7 @@ The maintainability thresholds follow the [MCP lint pilot](https://github.com/sa
 
 Type-aware checks reject unsafe values and assertions, unnecessary generics, floating promises (including `void`), and async callbacks used by synchronous APIs. Focused/skipped tests, loose equality assertions, warnings, and unused suppressions fail lint. Test fixtures may construct invalid values; narrowly documented Effect adapter assertions preserve relationships erased by the framework's registration APIs. Compatibility and style overrides live in `oxlint.config.ts`; they do not relax the size or complexity limits.
 
-`pnpm lint:policy` checks 15 deliberately invalid examples against the effective configuration. It runs in `pnpm check`, alongside the existing module-boundary tests that keep core independent of providers and modules independent of siblings.
+`pnpm lint:policy` checks 15 deliberately invalid examples against the effective configuration. It runs in `pnpm check`, alongside the boundary tests that keep core independent of providers, modules independent of siblings, and core's layers in order.
 
 ## What the end-to-end suite covers
 

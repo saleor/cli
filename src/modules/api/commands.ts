@@ -1,13 +1,9 @@
 import { Effect } from "effect";
-import { defineActions, defineGroup } from "../../core/action.ts";
-import { result } from "../../core/command.ts";
-import { option } from "../../core/inputs.ts";
-import { envInput, resolveStore } from "../../core/stores.ts";
-import {
-  connectStore,
-  storeFailure,
-  storeRequest,
-} from "../../core/store-api.ts";
+import { defineActions, defineGroup } from "../../core/cli/action.ts";
+import { result } from "../../core/cli/command.ts";
+import { option } from "../../core/cli/inputs.ts";
+import { envInput, resolveStore, connectStore } from "../../core/env/stores.ts";
+import { storeFailure, storeRequest } from "../../core/store/store-api.ts";
 import { documentFrom, variablesFrom } from "./document.ts";
 
 const api = defineActions();

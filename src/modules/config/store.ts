@@ -1,26 +1,29 @@
 import { Effect, Option } from "effect";
 import path from "node:path";
-import { fail } from "../../core/errors.ts";
-import { option } from "../../core/inputs.ts";
-import { command } from "../../core/invocation.ts";
-import type { Store } from "../../core/store.ts";
-import type { StoreClient } from "../../core/store-api.ts";
-import { resolveStore } from "../../core/stores.ts";
-import type { Given } from "../../core/target.ts";
-import { type ConfigFile, configFiles } from "../../core/components.ts";
+import { fail } from "../../core/cli/errors.ts";
+import { option } from "../../core/cli/inputs.ts";
+import { command } from "../../core/cli/invocation.ts";
+import type { Store } from "../../core/store/store.ts";
+import type { StoreClient } from "../../core/store/store-api.ts";
+import { resolveStore } from "../../core/env/stores.ts";
+import type { Given } from "../../core/cli/target.ts";
+import { type ConfigFile, configFiles } from "../../core/project/components.ts";
 import {
   configPath,
   findProject,
   rememberEnvironment,
-} from "../../core/project.ts";
-import { storeToken, type StoreTokenOptions } from "../../core/store-token.ts";
+} from "../../core/project/project.ts";
+import {
+  storeToken,
+  type StoreTokenOptions,
+} from "../../core/store/store-token.ts";
 import {
   DEFAULT_CONFIG,
   existingConfig,
   supportedSaleor,
   validateFile,
 } from "./engine.ts";
-import { shown } from "../../core/output.ts";
+import { shown } from "../../core/cli/output.ts";
 
 // The configuration file: --config, else the project's, else ./config.yml.
 export const configFile = (input: Option.Option<string>) =>

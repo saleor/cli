@@ -8,7 +8,7 @@ import {
   type Server,
   type ServerResponse,
 } from "node:http";
-import { fail } from "../../core/errors.ts";
+import { fail } from "../../core/cli/errors.ts";
 
 // The HTTP server Saleor delivers to. Its path is a random secret, so only the store
 // that was told it can deliver; anything else is refused. When forwarding, the store

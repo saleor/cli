@@ -10,16 +10,16 @@ import {
   HEADLESS_AGENTS,
   type HeadlessAgent,
   installedHeadlessAgents,
-} from "../../core/agent-run.ts";
-import { fail } from "../../core/errors.ts";
+} from "./agent-run.ts";
+import { fail } from "../../core/cli/errors.ts";
 import {
   askConfirm,
   askSelect,
   askText,
   type Choice,
   isInteractive,
-} from "../../core/interaction.ts";
-import { notice } from "../../core/output.ts";
+} from "../../core/cli/interaction.ts";
+import { notice } from "../../core/cli/output.ts";
 import {
   type Answers,
   type CatalogKey,

@@ -4,25 +4,25 @@ import {
   DEFAULT_WAIT_SECONDS,
   type Ensured,
   type Planned,
-} from "../../core/action.ts";
-import { result } from "../../core/command.ts";
-import { fail } from "../../core/errors.ts";
+} from "../../core/cli/action.ts";
+import { result } from "../../core/cli/command.ts";
+import { fail } from "../../core/cli/errors.ts";
 import type {
   Store,
   StoreSource,
   StartOptions,
   Started,
-} from "../../core/store.ts";
-import { command } from "../../core/invocation.ts";
-import { configuresOnCreate } from "../../core/manifest.ts";
-import { configPath, projectLocalOf } from "../../core/project.ts";
-import { hasBinding, saveBinding } from "../../core/bindings.ts";
+} from "../../core/store/store.ts";
+import { command } from "../../core/cli/invocation.ts";
+import { configuresOnCreate } from "../../core/project/manifest.ts";
+import { configPath, projectLocalOf } from "../../core/project/project.ts";
+import { hasBinding, saveBinding } from "../../core/project/bindings.ts";
 import {
   applyConfiguration,
   configurationPending,
   validateConfiguration,
-} from "../../core/project-configuration.ts";
-import { localRef } from "../../core/ref.ts";
+} from "../../core/project/project-configuration.ts";
+import { localRef } from "../../core/store/ref.ts";
 import { localBackups } from "./backups.ts";
 import { localStaffToken } from "./staff-token.ts";
 import { down, list, localTarget, planDown, planUp, up } from "./lifecycle.ts";

@@ -3,11 +3,11 @@ import {
   absent,
   DEFAULT_WAIT_SECONDS,
   type Planned,
-} from "../../core/action.ts";
-import { fail } from "../../core/errors.ts";
-import type { Store, StoreSource } from "../../core/store.ts";
-import { notice } from "../../core/output.ts";
-import { deadlineIn } from "../../core/readiness.ts";
+} from "../../core/cli/action.ts";
+import { fail } from "../../core/cli/errors.ts";
+import type { Store, StoreSource } from "../../core/store/store.ts";
+import { notice } from "../../core/cli/output.ts";
+import { deadlineIn } from "../../core/cli/readiness.ts";
 import { CloudApi, orDescribe } from "./api/client.ts";
 import { populateEnvironmentDatabase } from "./api/contract.ts";
 import { currentUser } from "./auth/current-user.ts";

@@ -1,5 +1,5 @@
 import { Effect, Option, Queue } from "effect";
-import { currentOutputFormat, useColors } from "../../core/output.ts";
+import { currentOutputFormat, useColors } from "../../core/cli/output.ts";
 import type { Delivery } from "./listener.ts";
 
 // Deliveries as they arrive. People read each one on stdout: a line saying what it

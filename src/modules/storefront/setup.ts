@@ -1,16 +1,16 @@
 import { Effect, Option } from "effect";
 import path from "node:path";
-import { option } from "../../core/inputs.ts";
-import { askConfirm, isInteractive } from "../../core/interaction.ts";
-import { recordAnswer } from "../../core/invocation.ts";
+import { option } from "../../core/cli/inputs.ts";
+import { askConfirm, isInteractive } from "../../core/cli/interaction.ts";
+import { recordAnswer } from "../../core/cli/invocation.ts";
 import { projectChannel, storefrontPath } from "./project.ts";
-import { projectAt, projectFolder } from "../../core/project.ts";
+import { projectAt, projectFolder } from "../../core/project/project.ts";
 import {
   type Downloaded,
   downloadTemplate,
   templateSource,
-} from "../../core/scaffold.ts";
-import { defineSetupExtension } from "../../core/setup.ts";
+} from "../../core/project/scaffold.ts";
+import { defineSetupExtension } from "../../core/commands/setup.ts";
 import {
   connectedElsewhere,
   DEFAULT_CHANNEL,
@@ -19,7 +19,7 @@ import {
   notStorefront,
   TEMPLATE,
 } from "./storefront.ts";
-import { shown } from "../../core/output.ts";
+import { shown } from "../../core/cli/output.ts";
 
 // `saleor init --storefront`: next to the store, a folder for the project with the
 // storefront in it, connected to the store `init` made. Asked last in a terminal, once

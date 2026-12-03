@@ -8,7 +8,7 @@ import {
   findProject,
   projectFolder,
   rememberEnvironment,
-} from "../../core/project.ts";
+} from "../../core/project/project.ts";
 import { projectChannel, storefrontFolder } from "./project.ts";
 
 const temp = () =>

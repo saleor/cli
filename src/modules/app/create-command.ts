@@ -1,7 +1,7 @@
 import { Effect } from "effect";
-import { defineActions, type Planned } from "../../core/action.ts";
-import type { CommandResult } from "../../core/command.ts";
-import { option } from "../../core/inputs.ts";
+import { defineActions, type Planned } from "../../core/cli/action.ts";
+import type { CommandResult } from "../../core/cli/command.ts";
+import { option } from "../../core/cli/inputs.ts";
 import {
   appFolder,
   appSlug,
@@ -12,7 +12,7 @@ import {
   notApp,
   TEMPLATE,
 } from "./template.ts";
-import { shown } from "../../core/output.ts";
+import { shown } from "../../core/cli/output.ts";
 import { newAppInput, resolveNewApp } from "./targets.ts";
 
 const app = defineActions();

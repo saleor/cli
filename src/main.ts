@@ -1,5 +1,5 @@
 import packageJson from "../package.json" with { type: "json" };
-import { createCli } from "./core/root.ts";
+import { createCli } from "./core/app/root.ts";
 import { apiModule } from "./modules/api/index.ts";
 import { appModule } from "./modules/app/index.ts";
 import { cloudModule } from "./modules/cloud/index.ts";

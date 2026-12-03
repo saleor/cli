@@ -1,6 +1,6 @@
 import { Effect, Layer } from "effect";
-import { fail } from "../../core/errors.ts";
-import { ProjectConfiguration } from "../../core/project-configuration.ts";
+import { fail } from "../../core/cli/errors.ts";
+import { ProjectConfiguration } from "../../core/project/project-configuration.ts";
 import { applyDeploy, planDeploy } from "./deploying.ts";
 import { existingConfig, validateFile } from "./engine.ts";
 

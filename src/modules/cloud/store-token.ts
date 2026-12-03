@@ -1,6 +1,6 @@
 import { Effect, Option } from "effect";
-import { cliAppToken } from "../../core/cli-app.ts";
-import type { Store } from "../../core/store.ts";
+import { cliAppToken } from "../../core/store/cli-app.ts";
+import type { Store } from "../../core/store/store.ts";
 import { Session } from "./auth/session.ts";
 
 // A token for a Cloud store's own API, made with the Cloud login, as the previous

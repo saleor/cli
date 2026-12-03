@@ -7,11 +7,11 @@ import type {
 } from "@saleor/configurator";
 import { Effect } from "effect";
 import { existsSync } from "node:fs";
-import { fail } from "../../core/errors.ts";
-import { command } from "../../core/invocation.ts";
+import { fail } from "../../core/cli/errors.ts";
+import { command } from "../../core/cli/invocation.ts";
 import { isDocument, isJsonArray, type Json } from "./document.ts";
-import type { StoreClient } from "../../core/store-api.ts";
-import { shown } from "../../core/output.ts";
+import type { StoreClient } from "../../core/store/store-api.ts";
+import { shown } from "../../core/cli/output.ts";
 
 // Configurator's public library, run in-process and loaded on first use. Commands
 // that do not touch configuration pay nothing for it at startup.
