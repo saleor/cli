@@ -63,6 +63,16 @@ const probes = [
     code: 'declare const failure: { readonly _tag: string };\nexport const missing = failure._tag === "NOT_FOUND";',
   },
   {
+    // A type-only import from a second file that imports the probe back.
+    rule: "import(no-cycle)",
+    code: 'import type { B } from "./cycle.ts";\nexport type A = B;\nexport const a = 1;',
+    // `{probe}` is replaced with the probe's file name.
+    companion: {
+      name: "cycle.ts",
+      code: 'import { a } from "./{probe}";\nexport type B = number;\nexport const b = a;',
+    },
+  },
+  {
     rule: "vitest(no-focused-tests)",
     test: true,
     code: 'import { it } from "vitest";\nit.only("focused", () => {});',
@@ -98,6 +108,13 @@ try {
     );
 
     writeFileSync(file, probe.code);
+
+    if ("companion" in probe) {
+      writeFileSync(
+        path.join(directory, probe.companion.name),
+        probe.companion.code.replace("{probe}", path.basename(file))
+      );
+    }
 
     return file;
   });
