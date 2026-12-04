@@ -9,7 +9,7 @@ export const Invocation = Context.Reference<readonly string[]>(
 );
 
 // What kind of action is running. The kind decides the policy every command of that
-// kind follows; see DEVELOPMENT.md.
+// kind follows; see docs/development.md.
 //   list     lists a collection; needs only its parent scope
 //   ensure   creates a resource or reuses an existing one, then waits until it works
 //   remove   deletes or stops a resource; absent is success

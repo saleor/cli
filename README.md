@@ -31,4 +31,4 @@ Running `saleor` walks you through a short welcome the first time, and opens an 
 
 - [Documentation](https://docs.saleor.io/cli): guides, workflows, and moving from 1.x
 - [Command reference](docs/commands.md): every command, flag, exit code, and error code
-- [Development](DEVELOPMENT.md): building, testing, and contributing to the CLI
+- [Development](docs/development.md): building, testing, and contributing to the CLI

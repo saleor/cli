@@ -7,7 +7,7 @@ import { buildCatalog } from "./core/app/catalog.ts";
 import type { ActionKind } from "./core/cli/invocation.ts";
 
 // The conventions every command follows, checked over the real command tree so a new
-// command cannot opt out of them by accident. See DEVELOPMENT.md.
+// command cannot opt out of them by accident. See docs/development.md.
 const { commands } = buildCatalog(
   root.subcommands.flatMap((group) => group.commands)
 );
