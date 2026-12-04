@@ -20,6 +20,7 @@
   "scripts": {
     "build": "tsdown",
     "check": "pnpm lint && pnpm typecheck && pnpm test",
+    "docs:reference": "node scripts/reference.ts --write",
     "lint": "pnpm lint:code && pnpm lint:policy && pnpm format:check && pnpm lint:effect",
     "lint:effect": "effect-tsgo diagnostics --project tsconfig.json --strict",
     "lint:fix": "pnpm lint:code --fix && pnpm format",
