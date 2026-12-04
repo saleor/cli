@@ -6,7 +6,7 @@ Generated from the CLI's command catalogue (`saleor commands --json`) by `pnpm d
 
 ### `saleor init`
 
-Create a Saleor store and print how to reach it. Uses Saleor Cloud by default; pass --local for Docker. In a terminal, it asks for anything missing. It also asks what the store should contain (or pass --describe &lt;words&gt;): a coding agent installed on this computer drafts the configuration, or a few questions pick building blocks; it is checked, reviewed and deployed, and kept in &lt;project&gt;/config.yml with saleor.yml naming the store. --copy-from &lt;ref&gt; copies another store's configuration instead. Agents running the CLI get the description back and write config.yml themselves. With --storefront (asked in a terminal), it also downloads the Saleor storefront template (saleor/storefront) into &lt;project&gt;/storefront, connects it to the store, makes the folder a git repository and installs dependencies. With --app &lt;name&gt; (asked in a terminal), it also downloads the Saleor app template (saleor/saleor-app-template) into &lt;project&gt;/apps/&lt;name&gt;, gives it a manifest id of its own and installs dependencies. An explicitly named store is reused so setup can be retried after an interruption.
+Create a Saleor store and print how to reach it. Pass --cloud for Saleor Cloud or --local for Docker; otherwise a terminal asks where the store should run, and scripts get Saleor Cloud. In a terminal, it asks for anything else missing. It also asks what the store should contain (or pass --describe &lt;words&gt;): a coding agent installed on this computer drafts the configuration, or a few questions pick building blocks; it is checked, reviewed and deployed, and kept in &lt;project&gt;/config.yml with saleor.yml naming the store. --copy-from &lt;ref&gt; copies another store's configuration instead. Agents running the CLI get the description back and write config.yml themselves. With --storefront (asked in a terminal), it also downloads the Saleor storefront template (saleor/storefront) into &lt;project&gt;/storefront, connects it to the store, makes the folder a git repository and installs dependencies. With --app &lt;name&gt; (asked in a terminal), it also downloads the Saleor app template (saleor/saleor-app-template) into &lt;project&gt;/apps/&lt;name&gt;, gives it a manifest id of its own and installs dependencies. An explicitly named store is reused so setup can be retried after an interruption.
 
 ```sh
 saleor init [flags]
@@ -57,7 +57,7 @@ saleor env list --agent
 
 ### `saleor env add`
 
-Add an environment to the project: set up a store for it and name it in saleor.yml. Uses Saleor Cloud by default; pass --local for Docker. A local environment is saved as a definition each checkout creates its own store from; a Cloud one by its ref. The project's configuration is applied to a new local store; for a Cloud one, the result says how to deploy it. Adding a name saleor.yml already has makes sure its store is there.
+Add an environment to the project: set up a store for it and name it in saleor.yml. Pass --cloud for Saleor Cloud or --local for Docker; otherwise a terminal asks where the store should run, and scripts get Saleor Cloud. A local environment is saved as a definition each checkout creates its own store from; a Cloud one by its ref. The project's configuration is applied to a new local store; for a Cloud one, the result says how to deploy it. Adding a name saleor.yml already has makes sure its store is there.
 
 ```sh
 saleor env add [<name>] [flags]

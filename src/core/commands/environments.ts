@@ -376,8 +376,7 @@ const existingPlan = (environment: string, ref: string, timeout: number) =>
   });
 
 const addCommand = <R>(providers: readonly SetupProvider<R>[]) => {
-  const { fallback, others, selectors, decided, ask } =
-    providerChoice(providers);
+  const { choosing, selectors, decided, ask } = providerChoice(providers);
 
   const merged = new Map<string, Input<InputValue>>(Object.entries(selectors));
 
@@ -392,7 +391,7 @@ const addCommand = <R>(providers: readonly SetupProvider<R>[]) => {
   merged.set("environment", nameInput);
 
   return env.ensure({
-    description: `Add an environment to the project: set up a store for it and name it in saleor.yml. Uses ${fallback.label} by default${others.map((p) => `; pass --${p.flag} for ${p.label}`).join("")}. A local environment is saved as a definition each checkout creates its own store from; a Cloud one by its ref. The project's configuration is applied to a new local store; for a Cloud one, the result says how to deploy it. Adding a name saleor.yml already has makes sure its store is there.`,
+    description: `Add an environment to the project: set up a store for it and name it in saleor.yml. ${choosing} A local environment is saved as a definition each checkout creates its own store from; a Cloud one by its ref. The project's configuration is applied to a new local store; for a Cloud one, the result says how to deploy it. Adding a name saleor.yml already has makes sure its store is there.`,
     examples: [
       {
         command: "saleor env add staging --org acme --project my-store",

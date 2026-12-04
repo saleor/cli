@@ -364,7 +364,11 @@ export const providerChoice = <R>(providers: readonly SetupProvider<R>[]) => {
     ])
   );
 
+  // How the provider is chosen, for the commands' descriptions.
+  const choosing = `Pass ${[fallback, ...others].map((p) => `--${selectorOf(p)} for ${p.label}`).join(" or ")}; otherwise a terminal asks where the store should run, and scripts get ${fallback.label}.`;
+
   return {
+    choosing,
     fallback,
     others,
     selectors,
@@ -488,7 +492,7 @@ export const setupCommand = <R>(
   providers: readonly SetupProvider<R>[],
   extensions: readonly SetupExtension<R>[] = []
 ) => {
-  const { fallback, others, selectors, decided, ask } =
+  const { choosing, fallback, others, selectors, decided, ask } =
     providerChoice(providers);
 
   const merged = new Map<string, Input<InputValue>>(Object.entries(selectors));
@@ -523,7 +527,7 @@ export const setupCommand = <R>(
       : failure;
 
   return defineActions().ensure({
-    description: `Create a Saleor store and print how to reach it. Uses ${fallback.label} by default${others.map((p) => `; pass --${p.flag} for ${p.label}`).join("")}. In a terminal, it asks for anything missing. ${extensions.length === 0 ? "Does not scaffold application code." : extensions.map((e) => e.description).join(" ")} An explicitly named store is reused so setup can be retried after an interruption.`,
+    description: `Create a Saleor store and print how to reach it. ${choosing} In a terminal, it asks for anything else missing. ${extensions.length === 0 ? "Does not scaffold application code." : extensions.map((e) => e.description).join(" ")} An explicitly named store is reused so setup can be retried after an interruption.`,
     examples: providers.map((p) => p.example),
     inputs,
     name: "init",
