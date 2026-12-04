@@ -20,15 +20,8 @@ Pass `--agent` for JSON output without prompts, and list every command with `sal
 ## Documentation
 
 - [Saleor CLI on docs.saleor.io](https://docs.saleor.io/cli), including moving from 1.x
-- [CLI reference](docs/reference.md): output, exit codes, environment variables, local stores
+- [Command reference](docs/commands.md): every command, flag, exit code and error code, generated from the CLI
 
 ## Development
 
-```sh
-pnpm install
-pnpm saleor        # run from source
-pnpm check         # lint, types, unit tests
-pnpm test:e2e      # the built CLI against mock Cloud and Saleor servers
-```
-
-See [testing](docs/testing.md) and [how the CLI uses Effect](docs/effect.md).
+See [DEVELOPMENT.md](DEVELOPMENT.md).
