@@ -4,13 +4,13 @@ import { Command } from "effect/cli";
 import { backupCommand } from "../commands/backups.ts";
 import { catalogCommand } from "./catalog.ts";
 import { environmentCommand } from "../commands/environments.ts";
-import { GLOBAL_INPUTS } from "./globals.ts";
+import { CATALOG_GLOBALS } from "./globals.ts";
 import { NoInputFlag } from "../cli/interaction.ts";
 import { HideFromMenu, MenuStatus } from "../cli/menu.ts";
 import { type CliModule, collectCommands } from "./module.ts";
 import { onboard, onboardCommand } from "../commands/onboarding.ts";
 import { AgentFlag, OutputFlag } from "../cli/output.ts";
-import { builtIns, createCliRuntime } from "../cli/runtime.ts";
+import { createCliRuntime } from "../cli/runtime.ts";
 import { setupCommand } from "../commands/setup.ts";
 import { StoreSources } from "../store/store.ts";
 
@@ -42,10 +42,7 @@ export const createCli = (
     ),
     Command.withSubcommands([
       ...commands,
-      catalogCommand(
-        () => commands,
-        [...builtIns.map((global) => ({ global, info: {} })), ...GLOBAL_INPUTS]
-      ),
+      catalogCommand(() => commands, CATALOG_GLOBALS),
     ]),
     Command.withGlobalFlags([OutputFlag, NoInputFlag, AgentFlag]),
     Command.annotate(
