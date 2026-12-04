@@ -6,8 +6,9 @@ import { command } from "../../../core/cli/invocation.ts";
 
 const TRAILING_SLASHES = /\/+$/;
 
-// Public OAuth client used for device authorization; deployments may override it.
-export const DEVICE_CLIENT_ID = process.env.SALEOR_AUTH_CLIENT_ID ?? "jolly";
+// Public OAuth client used for device authorization; SALEOR_AUTH_CLIENT_ID overrides it.
+export const DEVICE_CLIENT_ID =
+  process.env.SALEOR_AUTH_CLIENT_ID ?? "saleor-cli";
 
 export const authRealmUrl = (env: NodeJS.ProcessEnv = process.env) =>
   (env.SALEOR_AUTH_URL ?? "https://auth.saleor.io/realms/saleor-cloud").replace(
