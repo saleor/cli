@@ -1,17 +1,17 @@
 import { Effect, Option } from "effect";
 import { existsSync } from "node:fs";
 import path from "node:path";
-import { fail } from "../../core/errors.ts";
-import type { Store } from "../../core/store.ts";
-import { command } from "../../core/invocation.ts";
-import { componentPath } from "../../core/components.ts";
-import { recordDeploy } from "../../core/deploy-record.ts";
-import { findProject } from "../../core/project.ts";
-import { envWord } from "../../core/env-word.ts";
+import { fail } from "../../core/cli/errors.ts";
+import type { Store } from "../../core/store/store.ts";
+import { command } from "../../core/cli/invocation.ts";
+import { componentPath } from "../../core/project/components.ts";
+import { recordDeploy } from "../../core/project/deploy-record.ts";
+import { findProject } from "../../core/project/project.ts";
+import { envWord } from "../../core/env/env-word.ts";
 import { applies, sentence, why } from "./describe.ts";
 import { type Change, change, deploy, diff } from "./engine.ts";
-import type { StoreClient } from "../../core/store-api.ts";
-import { shown } from "../../core/output.ts";
+import type { StoreClient } from "../../core/store/store-api.ts";
+import { shown } from "../../core/cli/output.ts";
 
 // A deploy plan: the differences, split into what a deploy changes and what it
 // leaves as it is, so a plan never promises what the engine will not do.

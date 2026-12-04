@@ -1,5 +1,4 @@
-import type { Fragment } from "./blocks.ts";
-import type { Document } from "./document.ts";
+import type { Document, Fragment } from "./document.ts";
 
 export interface Market {
   // Saleor requires a state or province for some countries (US, CA).

@@ -1,12 +1,12 @@
 import { Effect, Option } from "effect";
 import { randomBytes } from "node:crypto";
 import path from "node:path";
-import type { Ensured, Planned } from "../../core/action.ts";
-import { result } from "../../core/command.ts";
-import { option } from "../../core/inputs.ts";
-import type { StoreState } from "../../core/store.ts";
-import { deadlineIn } from "../../core/readiness.ts";
-import { BlankStore, defineSetup } from "../../core/setup.ts";
+import type { Ensured, Planned } from "../../core/cli/action.ts";
+import { result } from "../../core/cli/command.ts";
+import { option } from "../../core/cli/inputs.ts";
+import type { StoreState } from "../../core/store/store.ts";
+import { deadlineIn } from "../../core/cli/readiness.ts";
+import { BlankStore, defineSetup } from "../../core/commands/setup.ts";
 import { ensureLoggedIn } from "./auth/ensure-login.ts";
 import { account, loggedIn } from "./auth/logged-in.ts";
 import {
@@ -34,7 +34,7 @@ import {
   organizationOf,
   orgInput,
 } from "./targets.ts";
-import { named } from "../../core/target.ts";
+import { named } from "../../core/cli/target.ts";
 
 const stateText: Record<StoreState, string> = {
   busy: "busy: Saleor Cloud is running a task on it (setup, upgrade or deletion)",
@@ -102,12 +102,13 @@ const environmentPlan = (
     action: creating ? "create" : "reuse",
     apply: Effect.gen(function* () {
       const domainLabel = yield* domainLabelFor(input);
+      const deadline = yield* deadlineIn(timeout);
 
       // applyEnvironment returns only once the GraphQL API answered.
       const { created, environment: ready } = yield* applyEnvironment(
         { ...input, domainLabel },
         planned,
-        deadlineIn(timeout)
+        deadline
       );
 
       const details = describeEnvironment(input.organization, ready, true);

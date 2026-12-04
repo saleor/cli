@@ -10,16 +10,16 @@ import {
 } from "node:fs";
 import net from "node:net";
 import path from "node:path";
-import { fail } from "../../core/errors.ts";
-import { command } from "../../core/invocation.ts";
-import { configDir, SecretStore } from "../../core/secret-store.ts";
-import { envWord } from "../../core/env-word.ts";
+import { fail } from "../../core/cli/errors.ts";
+import { command } from "../../core/cli/invocation.ts";
+import { configDir, SecretStore } from "../../core/store/secret-store.ts";
+import { envWord } from "../../core/env/env-word.ts";
 import {
   composeTemplate,
   type LocalConfig,
   SALEOR_VERSION,
 } from "./compose.ts";
-import { localRef } from "../../core/ref.ts";
+import { localRef } from "../../core/store/ref.ts";
 
 const NAME_PATTERN = /^[a-z][a-z0-9-]{0,39}$/;
 const VERSION_PATTERN = /^\d+\.\d+\.\d+$/;
@@ -77,24 +77,28 @@ const ConfigSchema = Schema.Struct({
 });
 
 export const readConfig = (name: string) =>
-  Effect.try({
-    catch: () =>
+  Effect.gen(function* () {
+    const file = path.join(instanceDir(name), "instance.json");
+
+    const unreadable = () =>
       fail(
         "LOCAL_STATE_ERROR",
         `Local store "${name}" has an unreadable configuration.`,
-        {
-          suggestion: `Check or remove ${path.join(instanceDir(name), "instance.json")}.`,
-        }
-      ),
-    try: () => {
-      const file = path.join(instanceDir(name), "instance.json");
+        { suggestion: `Check or remove ${file}.` }
+      );
 
-      return existsSync(file)
-        ? Schema.decodeUnknownSync(ConfigSchema)(
-            JSON.parse(readFileSync(file, "utf-8"))
-          )
-        : undefined;
-    },
+    const raw = yield* Effect.try({
+      catch: unreadable,
+      try: () => (existsSync(file) ? readFileSync(file, "utf-8") : undefined),
+    });
+
+    if (raw === undefined) {
+      return undefined;
+    }
+
+    return yield* Schema.decodeEffect(Schema.fromJsonString(ConfigSchema))(
+      raw
+    ).pipe(Effect.mapError(unreadable));
   });
 
 export const saveConfig = (config: LocalConfig) =>
@@ -291,24 +295,23 @@ export const portInUse = (port: number) =>
   );
 
 // Every local store with saved state, by name.
-export const listInstanceNames = () =>
-  Effect.sync(() => {
-    const dir = localsDir();
+export const listInstanceNames = Effect.sync(() => {
+  const dir = localsDir();
 
-    if (!existsSync(dir)) {
-      return [];
-    }
+  if (!existsSync(dir)) {
+    return [];
+  }
 
-    return readdirSync(dir, { withFileTypes: true })
-      .filter(
-        (entry) =>
-          entry.isDirectory() &&
-          NAME_PATTERN.test(entry.name) &&
-          existsSync(path.join(dir, entry.name, "instance.json"))
-      )
-      .map((entry) => entry.name)
-      .sort();
-  });
+  return readdirSync(dir, { withFileTypes: true })
+    .filter(
+      (entry) =>
+        entry.isDirectory() &&
+        NAME_PATTERN.test(entry.name) &&
+        existsSync(path.join(dir, entry.name, "instance.json"))
+    )
+    .map((entry) => entry.name)
+    .sort();
+});
 
 export const adminEmail = "admin@example.com";
 export const secretKey = (name: string) => `local:${name}`;
@@ -322,7 +325,7 @@ const SecretsSchema = Schema.Struct({
 type LocalSecrets = typeof SecretsSchema.Type;
 
 const parseSecrets = (raw: string) =>
-  Schema.decodeUnknownEffect(Schema.fromJsonString(SecretsSchema))(raw).pipe(
+  Schema.decodeEffect(Schema.fromJsonString(SecretsSchema))(raw).pipe(
     Effect.mapError(() =>
       fail("LOCAL_STATE_ERROR", "The saved local credentials are unreadable.")
     )

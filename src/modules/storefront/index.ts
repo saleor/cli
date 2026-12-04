@@ -1,5 +1,5 @@
 import { FetchHttpClient } from "effect/http";
-import { defineModule } from "../../core/module.ts";
+import { defineModule } from "../../core/app/module.ts";
 import { storefrontCommand } from "./commands.ts";
 import { storefrontSetup } from "./setup.ts";
 

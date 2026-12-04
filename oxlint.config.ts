@@ -97,6 +97,8 @@ export default defineConfig({
       },
     ],
     complexity: ["error", 20],
+    // Type-only imports count too: a cycle through types still ties two files together.
+    "import/no-cycle": ["error", { ignoreTypes: false }],
     "import/no-default-export": "error",
     "max-depth": ["error", 3],
     "max-lines": [

@@ -1,8 +1,8 @@
 import { Effect } from "effect";
 import path from "node:path";
-import type { CliFailure } from "../../core/errors.ts";
-import { withProgress } from "../../core/output.ts";
-import { deadlineIn } from "../../core/readiness.ts";
+import type { CliFailure } from "../../core/cli/errors.ts";
+import { withProgress } from "../../core/cli/output.ts";
+import { deadlineIn } from "../../core/cli/readiness.ts";
 import type { LocalConfig } from "./compose.ts";
 import { Docker } from "./docker.ts";
 import { untilApiAnswers } from "./lifecycle.ts";
@@ -193,4 +193,6 @@ export const replaceData = (config: LocalConfig, folder: string) =>
 
 // Saleor answers again a few seconds after it is started; the restore is done then.
 export const waitForApi = (config: LocalConfig, timeout: number) =>
-  untilApiAnswers(config, deadlineIn(timeout));
+  Effect.flatMap(deadlineIn(timeout), (deadline) =>
+    untilApiAnswers(config, deadline)
+  );

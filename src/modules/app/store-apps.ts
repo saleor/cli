@@ -1,9 +1,9 @@
 import { Effect, Option } from "effect";
-import type { Ensured, Planned } from "../../core/action.ts";
-import { fail } from "../../core/errors.ts";
-import { askMultiSelect, isInteractive } from "../../core/interaction.ts";
-import { recordAnswer } from "../../core/invocation.ts";
-import type { Deadline } from "../../core/readiness.ts";
+import type { Ensured, Planned } from "../../core/cli/action.ts";
+import { fail } from "../../core/cli/errors.ts";
+import { askMultiSelect, isInteractive } from "../../core/cli/interaction.ts";
+import { recordAnswer } from "../../core/cli/invocation.ts";
+import type { Deadline } from "../../core/cli/readiness.ts";
 import { resolveStoreApps, type StoreApp, storeApps } from "./catalog.ts";
 import {
   appsOn,
@@ -14,8 +14,8 @@ import {
   installFrom,
   type Manifest,
 } from "./store.ts";
-import { deleteApp } from "../../core/store-apps.ts";
-import type { StoreClient } from "../../core/store-api.ts";
+import { deleteApp } from "../../core/store/store-apps.ts";
+import type { StoreClient } from "../../core/store/store-api.ts";
 
 // App Store apps on one store: install the ones named, or, in a terminal, tick them in
 // a list where installed apps start ticked, so unticking one uninstalls it.

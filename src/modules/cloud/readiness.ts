@@ -1,9 +1,20 @@
 import { Data, Effect, Option } from "effect";
-import { act, converge, done, failWith, wait } from "../../core/converge.ts";
-import { type CliFailure, fail } from "../../core/errors.ts";
-import { notice } from "../../core/output.ts";
-import { type Deadline, heartbeat, notReady } from "../../core/readiness.ts";
-import { storeAnswers } from "../../core/store-api.ts";
+import {
+  act,
+  converge,
+  done,
+  failWith,
+  wait,
+} from "../../core/cli/converge.ts";
+import { type CliFailure, fail } from "../../core/cli/errors.ts";
+import { notice } from "../../core/cli/output.ts";
+import {
+  type Deadline,
+  type Heartbeat,
+  heartbeat,
+  notReady,
+} from "../../core/cli/readiness.ts";
+import { storeAnswers } from "../../core/store/store-api.ts";
 import { CloudApi, orDescribe } from "./api/client.ts";
 import {
   listEnvironmentTaskLists,
@@ -74,12 +85,12 @@ export const waitForTask = ({
   taskId,
   deadline,
   label,
-  beat = heartbeat(),
+  beat,
 }: {
   readonly taskId: string;
   readonly deadline: Deadline;
   readonly label: string;
-  readonly beat?: (what: string) => Effect.Effect<void>;
+  readonly beat?: Heartbeat | undefined;
 }) =>
   Effect.gen(function* () {
     const api = yield* CloudApi;
@@ -210,14 +221,17 @@ export const waitUntilReady = ({
   organization,
   envKey,
   deadline,
-  beat = heartbeat(),
+  beat: given,
 }: {
   readonly organization: string;
   readonly envKey: string;
   readonly deadline: Deadline;
-  readonly beat?: (what: string) => Effect.Effect<void>;
+  readonly beat?: Heartbeat | undefined;
 }) =>
   Effect.gen(function* () {
+    // One heartbeat for the tasks and the environment, so lines keep counting.
+    const beat = given ?? (yield* heartbeat);
+
     const said = { setup: false };
 
     const observe = Effect.gen(function* () {

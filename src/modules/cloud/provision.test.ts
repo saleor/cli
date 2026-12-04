@@ -1,9 +1,9 @@
 import { Effect, Option, Schema } from "effect";
 import { HttpClient, HttpClientResponse } from "effect/http";
 import { describe, expect, it } from "vitest";
-import { OutputFlag } from "../../core/output.ts";
-import { deadlineIn } from "../../core/readiness.ts";
-import { storeAnswers } from "../../core/store-api.ts";
+import { OutputFlag } from "../../core/cli/output.ts";
+import { deadlineIn } from "../../core/cli/readiness.ts";
+import { storeAnswers } from "../../core/store/store-api.ts";
 import { CloudApi, type CloudApiService } from "./api/client.ts";
 import { ListProjectResponse } from "./api/contract.ts";
 import samples from "./api/fixtures/cloud-samples.json" with { type: "json" };
@@ -15,9 +15,11 @@ import {
 } from "./provision.ts";
 
 const ensureEnvironment = (input: EnvironmentInput) =>
-  Effect.flatMap(planEnvironment(input), (planned) =>
-    applyEnvironment(input, planned, deadlineIn(1))
-  );
+  Effect.gen(function* () {
+    const planned = yield* planEnvironment(input);
+
+    return yield* applyEnvironment(input, planned, yield* deadlineIn(1));
+  });
 
 const mockApi = (
   respond: (operation: { path: string; method: string }) => Schema.Json

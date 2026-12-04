@@ -1,7 +1,7 @@
 import { Effect } from "effect";
-import { askConfirm, isInteractive } from "../../core/interaction.ts";
-import { recordAnswer } from "../../core/invocation.ts";
-import type { StoreClient } from "../../core/store-api.ts";
+import { askConfirm, isInteractive } from "../../core/cli/interaction.ts";
+import { recordAnswer } from "../../core/cli/invocation.ts";
+import type { StoreClient } from "../../core/store/store-api.ts";
 import { metadataOf } from "./store.ts";
 
 // Whether `app reinstall` copies the old app's metadata to the new install: when

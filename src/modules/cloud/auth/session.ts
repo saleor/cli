@@ -1,8 +1,8 @@
-import { Context, Effect, Layer, Schema } from "effect";
+import { Clock, Context, Effect, Layer, Schema } from "effect";
 import type { HttpClient } from "effect/http";
-import { type CliFailure, fail } from "../../../core/errors.ts";
-import { command } from "../../../core/invocation.ts";
-import { SecretStore } from "../../../core/secret-store.ts";
+import { type CliFailure, fail } from "../../../core/cli/errors.ts";
+import { command } from "../../../core/cli/invocation.ts";
+import { SecretStore } from "../../../core/store/secret-store.ts";
 import {
   DeviceTokens,
   PendingDeviceGrant,
@@ -25,8 +25,8 @@ export interface Credential {
 export const schemeFor = (token: string): Credential["scheme"] =>
   token.split(".").length === 3 ? "Bearer" : "Token";
 
-const isFresh = (tokens: DeviceTokens) =>
-  tokens.accessExpiresAt - EXPIRY_SKEW_MS > Date.now();
+const isFresh = (tokens: DeviceTokens, now: number) =>
+  tokens.accessExpiresAt - EXPIRY_SKEW_MS > now;
 
 const loginCredential = (tokens: DeviceTokens): Credential => ({
   scheme: "Bearer",
@@ -125,7 +125,9 @@ export const SessionLive = Layer.effect(
         );
       }
 
-      if (isFresh(tokens)) {
+      const now = yield* Clock.currentTimeMillis;
+
+      if (isFresh(tokens, now)) {
         return loginCredential(tokens);
       }
 
@@ -136,14 +138,14 @@ export const SessionLive = Layer.effect(
         // Keycloak rotates refresh tokens, so when two CLI processes refresh at once
         // the slower one is refused. If the other process already stored new tokens,
         // use those instead of asking the person to log in again.
-        Effect.catchTag("CliFailure", (failure) =>
+        Effect.catch((error) =>
           loadTokens.pipe(
             Effect.filterOrFail(
               (latest): latest is DeviceTokens =>
                 latest !== undefined &&
                 latest.refreshToken !== tokens.refreshToken &&
-                isFresh(latest),
-              () => failure
+                isFresh(latest, now),
+              () => error
             )
           )
         )
@@ -176,12 +178,13 @@ export const SessionLive = Layer.effect(
         }
 
         const tokens = yield* loadTokens;
+        const now = yield* Clock.currentTimeMillis;
 
         // A login whose refresh token has lapsed cannot be used without logging in again.
         if (
           tokens === undefined ||
           (tokens.refreshExpiresAt !== undefined &&
-            tokens.refreshExpiresAt <= Date.now())
+            tokens.refreshExpiresAt <= now)
         ) {
           return { source: "none" as const, store: store.backend };
         }

@@ -13,7 +13,7 @@ const session = Layer.succeed(Session, {
     token: "test",
   }),
   logout: Effect.succeed({ removed: false }),
-  pendingGrant: Effect.succeed(undefined),
+  pendingGrant: Effect.undefined,
   saveLogin: () => Effect.void,
   savePendingGrant: () => Effect.void,
   status: Effect.succeed({ source: "env" as const, store: "test" }),
@@ -73,9 +73,7 @@ describe("Cloud API wire boundary", () => {
   ])("rejects invalid requests before HTTP: %j", async (options) => {
     // SAFETY: deliberately bypass static typing to exercise runtime request validation.
     const test = run((api) => api.call(createCreateProject, options as never));
-    expect(await test.result).toMatchObject({
-      failure: { code: "INTERNAL_ERROR" },
-    });
+    expect(await test.result).toHaveProperty("failure._tag", "INTERNAL_ERROR");
     expect(test.requests()).toBe(0);
   });
 
@@ -85,9 +83,7 @@ describe("Cloud API wire boundary", () => {
       api.call(listOrganizations, { body: {} } as never)
     );
 
-    expect(await test.result).toMatchObject({
-      failure: { code: "INTERNAL_ERROR" },
-    });
+    expect(await test.result).toHaveProperty("failure._tag", "INTERNAL_ERROR");
     expect(test.requests()).toBe(0);
   });
 
@@ -113,9 +109,7 @@ describe("Cloud API wire boundary", () => {
       [{ name: "Acme", slug: 42 }]
     );
 
-    expect(await test.result).toMatchObject({
-      failure: { code: "API_ERROR" },
-    });
+    expect(await test.result).toHaveProperty("failure._tag", "API_ERROR");
   });
 
   it("sends valid create requests and reads only the needed result", async () => {

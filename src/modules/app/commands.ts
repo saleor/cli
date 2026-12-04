@@ -8,14 +8,14 @@ import {
   listing,
   type Planned,
   type TargetRef,
-} from "../../core/action.ts";
-import { fail } from "../../core/errors.ts";
-import type { Given } from "../../core/target.ts";
+} from "../../core/cli/action.ts";
+import { fail } from "../../core/cli/errors.ts";
+import type { Given } from "../../core/cli/target.ts";
 import { appChoices, appInput } from "./targets.ts";
-import { option } from "../../core/inputs.ts";
-import { envInput } from "../../core/stores.ts";
-import { deadlineIn } from "../../core/readiness.ts";
-import { connectStore, type StoreClient } from "../../core/store-api.ts";
+import { option } from "../../core/cli/inputs.ts";
+import { envInput, connectStore } from "../../core/env/stores.ts";
+import { deadlineIn } from "../../core/cli/readiness.ts";
+import type { StoreClient } from "../../core/store/store-api.ts";
 import {
   appsOn,
   canReadManifest,
@@ -27,7 +27,7 @@ import {
   installFrom,
   writeMetadata,
 } from "./store.ts";
-import { deleteApp } from "../../core/store-apps.ts";
+import { deleteApp } from "../../core/store/store-apps.ts";
 import { catalogUrls, sourceOf, storeApps } from "./catalog.ts";
 import { reachableManifest } from "./docker-host.ts";
 import { createCommand } from "./create-command.ts";
@@ -223,7 +223,7 @@ const addCommand = app.ensure({
         { staff: true }
       );
 
-      const deadline = deadlineIn(input.timeout);
+      const deadline = yield* deadlineIn(input.timeout);
 
       if (Option.isNone(input.manifest)) {
         return addPlan(
@@ -463,7 +463,7 @@ const reinstallCommand = app.ensure({
       }
 
       yield* canReadManifest(client, manifestUrl);
-      const deadline = deadlineIn(input.timeout);
+      const deadline = yield* deadlineIn(input.timeout);
 
       const { copying, keys, metadata } = yield* metadataToCopy(
         client,

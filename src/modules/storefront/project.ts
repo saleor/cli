@@ -1,8 +1,15 @@
 import { Option, Schema } from "effect";
 import { existsSync, readFileSync } from "node:fs";
-import { componentFolder, componentPath } from "../../core/components.ts";
-import { configPath, type Project, projectAt } from "../../core/project.ts";
-import { decodeYaml } from "../../core/yaml.ts";
+import {
+  componentFolder,
+  componentPath,
+} from "../../core/project/components.ts";
+import {
+  configPath,
+  type Project,
+  projectAt,
+} from "../../core/project/project.ts";
+import { decodeYaml } from "../../core/cli/yaml.ts";
 
 // Where a project keeps its storefront, and which channel it shows.
 

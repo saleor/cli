@@ -1,10 +1,14 @@
 import { Data, Effect, Option } from "effect";
-import { converge, done, wait } from "../../core/converge.ts";
-import { type CliFailure, fail } from "../../core/errors.ts";
-import { askSelect, isInteractive } from "../../core/interaction.ts";
-import { command, recordAnswer, rerunCommand } from "../../core/invocation.ts";
-import { notice } from "../../core/output.ts";
-import { type Deadline, heartbeat } from "../../core/readiness.ts";
+import { converge, done, wait } from "../../core/cli/converge.ts";
+import { type CliFailure, fail } from "../../core/cli/errors.ts";
+import { askSelect, isInteractive } from "../../core/cli/interaction.ts";
+import {
+  command,
+  recordAnswer,
+  rerunCommand,
+} from "../../core/cli/invocation.ts";
+import { notice } from "../../core/cli/output.ts";
+import { type Deadline, heartbeat } from "../../core/cli/readiness.ts";
 import {
   type ApiStatusError,
   CloudApi,
@@ -500,7 +504,7 @@ export const applyEnvironment = (
     );
 
     // One heartbeat for the whole wait, however many tasks it spans.
-    const beat = heartbeat();
+    const beat = yield* heartbeat;
 
     if (created.task_id) {
       yield* waitForTask({
@@ -572,7 +576,7 @@ export const deleteEnvironment = (
               )
         ),
         orDescribe,
-        Effect.catchIf((failure) => failure.code === "NOT_READY", busy)
+        Effect.catchTag("NOT_READY", busy)
       );
 
     const accepted = yield* converge({

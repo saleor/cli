@@ -1,16 +1,16 @@
 import { Effect, Option } from "effect";
-import type { Planned } from "../../core/action.ts";
-import { result } from "../../core/command.ts";
-import { fail } from "../../core/errors.ts";
-import { option } from "../../core/inputs.ts";
-import { hasBinding } from "../../core/bindings.ts";
-import { slugify } from "../../core/names.ts";
-import { projectLocal } from "../../core/project.ts";
-import { defineSetup } from "../../core/setup.ts";
+import type { Planned } from "../../core/cli/action.ts";
+import { result } from "../../core/cli/command.ts";
+import { fail } from "../../core/cli/errors.ts";
+import { option } from "../../core/cli/inputs.ts";
+import { hasBinding } from "../../core/project/bindings.ts";
+import { slugify } from "../../core/project/names.ts";
+import { projectLocal } from "../../core/project/project.ts";
+import { defineSetup } from "../../core/commands/setup.ts";
 import { SALEOR_VERSION } from "./compose.ts";
 import { type LocalUpOptions, localTarget, planUp, up } from "./lifecycle.ts";
 import { readConfig } from "./state.ts";
-import { named } from "../../core/target.ts";
+import { named } from "../../core/cli/target.ts";
 import { localStoreName } from "./targets.ts";
 
 export const connection = (data: {

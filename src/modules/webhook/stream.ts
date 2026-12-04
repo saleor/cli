@@ -1,5 +1,5 @@
 import { Effect, Option, Queue } from "effect";
-import { currentOutputFormat, useColors } from "../../core/output.ts";
+import { currentOutputFormat, useColors } from "../../core/cli/output.ts";
 import type { Delivery } from "./listener.ts";
 
 // Deliveries as they arrive. People read each one on stdout: a line saying what it
@@ -91,7 +91,7 @@ export const untilCtrlC = <A, E, R>(effect: Effect.Effect<A, E, R>) =>
     // A side that interrupts itself does not end a race, so the race only says
     // which side finished; interrupting comes after, once the loser has cleaned up.
     const outcome = yield* Effect.raceFirst(
-      Effect.map(effect, Option.some),
+      Effect.asSome(effect),
       Effect.as(interrupted, Option.none<A>())
     );
 

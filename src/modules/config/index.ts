@@ -1,10 +1,10 @@
 import { Effect, Option } from "effect";
 import { Command } from "effect/cli";
 import { existsSync } from "node:fs";
-import { MenuAvailable } from "../../core/menu.ts";
-import { defineModule } from "../../core/module.ts";
-import { findProject } from "../../core/project.ts";
-import { SecretStoreLive } from "../../core/secret-store.ts";
+import { MenuAvailable } from "../../core/cli/menu.ts";
+import { defineModule } from "../../core/app/module.ts";
+import { findProject } from "../../core/project/project.ts";
+import { SecretStoreLive } from "../../core/store/secret-store.ts";
 import { configCommand, projectStatus } from "./commands.ts";
 import { DEFAULT_CONFIG } from "./engine.ts";
 import { projectConfigurationLive } from "./project-configuration.ts";

@@ -1,6 +1,6 @@
 # Local Saleor
 
-Cloud and local own their provisioning. Modules import core and their own files; an import-boundary test enforces this. Each module contributes a setup provider, and `src/core/setup.ts` composes them into `init` (see [command conventions](commands.md)). Adding a provider does not require importing it from another module.
+Cloud and local own their provisioning. Modules import core and their own files; an import-boundary test enforces this. Each module contributes a setup provider, and `src/core/commands/setup.ts` composes them into `init` (see [command conventions](commands.md)). Adding a provider does not require importing it from another module.
 
 Nothing about the chosen organization, project, environment or local store is remembered between commands; only credentials are stored (in the secret store). Every command takes its target from arguments, flags or `SALEOR_*` environment variables, and prompts for what is missing when a person is at a terminal.
 

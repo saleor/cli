@@ -8,7 +8,7 @@ import {
   type Server,
   type ServerResponse,
 } from "node:http";
-import { fail } from "../../core/errors.ts";
+import { fail } from "../../core/cli/errors.ts";
 
 // The HTTP server Saleor delivers to. Its path is a random secret, so only the store
 // that was told it can deliver; anything else is refused. When forwarding, the store
@@ -146,9 +146,10 @@ export const listen = (spec: {
     const deliveries = yield* Queue.unbounded<Delivery>();
     const path = `/${randomBytes(16).toString("hex")}`;
     const handling = { deliveries, forwardTo: spec.forwardTo, path };
+    const runFork = Effect.runForkWith(yield* Effect.context());
 
     const server = createServer((req, res) => {
-      Effect.runFork(
+      runFork(
         Effect.promise(async () => {
           await receive(handling, req, res);
         }).pipe(

@@ -3,7 +3,7 @@ import { mkdtempSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { storeFrom } from "../../core/store.ts";
+import { storeFrom } from "../../core/store/store.ts";
 import { applyDeploy, planDeploy } from "./deploying.ts";
 import { deploy, diff, pull, serialize, validateFile } from "./engine.ts";
 
@@ -125,7 +125,8 @@ describe("Configurator library adapter", () => {
   it("maps library validation failures to the CLI contract before any network call", async () => {
     writeFileSync(file, "channels: invalid\n");
     const failure = await Effect.runPromise(Effect.flip(validateFile(file)));
-    expect(failure).toMatchObject({ code: "CONFIG_INVALID", retry: false });
+    expect(failure._tag).toBe("CONFIG_INVALID");
+    expect(failure.retry).toBe(false);
     expect(failure.suggestion).toContain("config validate");
     expect(globalThis.fetch).not.toHaveBeenCalled();
   });
@@ -138,7 +139,8 @@ describe("Configurator library adapter", () => {
       Effect.flip(applyDeploy({ client, file, plan }))
     );
 
-    expect(failure).toMatchObject({ code: "DEPLOY_PARTIAL", retry: false });
+    expect(failure._tag).toBe("DEPLOY_PARTIAL");
+    expect(failure.retry).toBe(false);
     expect(failure.details).toMatchObject({ exitCode: expect.any(Number) });
     expect(mutations).toHaveLength(1);
   });

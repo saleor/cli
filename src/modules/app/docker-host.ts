@@ -2,13 +2,13 @@ import { Duration, Effect, Option, Schema } from "effect";
 import { HttpClient, HttpClientRequest } from "effect/http";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { setEnv } from "../../core/env-file.ts";
-import { fail } from "../../core/errors.ts";
-import type { Store } from "../../core/store.ts";
-import { findProject } from "../../core/project.ts";
-import { deadlineIn, isPast, POLL } from "../../core/readiness.ts";
+import { setEnv } from "../../core/project/env-file.ts";
+import { fail } from "../../core/cli/errors.ts";
+import type { Store } from "../../core/store/store.ts";
+import { findProject } from "../../core/project/project.ts";
+import { deadlineIn, isPast, POLL } from "../../core/cli/readiness.ts";
 import { inspect } from "./template.ts";
-import { shown } from "../../core/output.ts";
+import { shown } from "../../core/cli/output.ts";
 
 // An app running on this computer, installed on a local store in Docker. Inside the
 // store's container `localhost` is the container itself, whatever Saleor's IP filter
@@ -175,7 +175,7 @@ export const pointAtDocker = (
           );
         });
 
-        const deadline = deadlineIn(RELOAD_SECONDS);
+        const deadline = yield* deadlineIn(RELOAD_SECONDS);
 
         for (;;) {
           const manifest = yield* readManifest(manifestUrl);
@@ -184,7 +184,7 @@ export const pointAtDocker = (
             return;
           }
 
-          if (isPast(deadline)) {
+          if (yield* isPast(deadline)) {
             return yield* fail(
               "USAGE_ERROR",
               `The app still sends the store to ${manifest.tokenTargetUrl} after ${shown(file)} changed.`,

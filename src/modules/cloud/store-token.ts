@@ -1,6 +1,6 @@
 import { Effect, Option } from "effect";
-import { cliAppToken } from "../../core/cli-app.ts";
-import type { Store } from "../../core/store.ts";
+import { cliAppToken } from "../../core/store/cli-app.ts";
+import type { Store } from "../../core/store/store.ts";
 import { Session } from "./auth/session.ts";
 
 // A token for a Cloud store's own API, made with the Cloud login, as the previous
@@ -13,10 +13,7 @@ const loginToken = Effect.gen(function* () {
 
   return yield* session.credential.pipe(
     Effect.map((credential) => Option.some(credential.token)),
-    Effect.catchIf(
-      (failure) => failure.code === "AUTH_REQUIRED",
-      () => Effect.succeedNone
-    )
+    Effect.catchTag("AUTH_REQUIRED", () => Effect.succeedNone)
   );
 });
 
@@ -40,4 +37,4 @@ export const cloudAppToken = (store: Store) =>
 // staff user for the account, and Saleor reads it the same way in `Authorization` as
 // in `Authorization-Bearer`. Used only where an app token cannot do (installing and
 // creating apps), since it lasts less than the app's token.
-export const cloudLoginToken = () => loginToken;
+export const cloudLoginToken = loginToken;

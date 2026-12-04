@@ -1,4 +1,4 @@
-import type { StoreState } from "../../core/store.ts";
+import type { StoreState } from "../../core/store/store.ts";
 
 // A local store's state from what Docker and the store say. A first setup that never
 // finished outranks everything; then whether the API answers, then whether it runs.

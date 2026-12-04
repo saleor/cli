@@ -1,9 +1,13 @@
 import { Effect, Option, Schema } from "effect";
 import { readFileSync } from "node:fs";
 import { text } from "node:stream/consumers";
-import { fail } from "../../core/errors.ts";
-import { askText, isInteractive, required } from "../../core/interaction.ts";
-import { recordAnswer } from "../../core/invocation.ts";
+import { fail } from "../../core/cli/errors.ts";
+import {
+  askText,
+  isInteractive,
+  required,
+} from "../../core/cli/interaction.ts";
+import { recordAnswer } from "../../core/cli/invocation.ts";
 
 // What `api call` sends: a GraphQL document from --query, a file, or standard input,
 // and the variables for it.
@@ -73,15 +77,11 @@ const decodeVariables = Schema.decodeUnknownOption(
 
 export const variablesFrom = (input: Option.Option<string>) =>
   Option.match(input, {
-    onNone: () => Effect.succeed(undefined),
+    onNone: () => Effect.undefined,
     onSome: (raw) =>
-      Option.match(decodeVariables(raw), {
-        onNone: () =>
-          Effect.fail(
-            fail("USAGE_ERROR", "--variables must be a JSON object.", {
-              suggestion: `For example: --variables '{"first": 10}'`,
-            })
-          ),
-        onSome: (variables) => Effect.succeed(variables),
-      }),
+      Effect.fromOption(decodeVariables(raw), () =>
+        fail("USAGE_ERROR", "--variables must be a JSON object.", {
+          suggestion: `For example: --variables '{"first": 10}'`,
+        })
+      ),
   });

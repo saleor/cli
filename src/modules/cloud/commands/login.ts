@@ -1,10 +1,10 @@
 import { Effect, Option } from "effect";
 import { Command } from "effect/cli";
-import { defineActions } from "../../../core/action.ts";
-import { result } from "../../../core/command.ts";
-import { option } from "../../../core/inputs.ts";
-import { MenuAvailable } from "../../../core/menu.ts";
-import { notice } from "../../../core/output.ts";
+import { defineActions } from "../../../core/cli/action.ts";
+import { result } from "../../../core/cli/command.ts";
+import { option } from "../../../core/cli/inputs.ts";
+import { MenuAvailable } from "../../../core/cli/menu.ts";
+import { notice } from "../../../core/cli/output.ts";
 import { currentUser } from "../auth/current-user.ts";
 import { DEVICE_CLIENT_ID } from "../auth/device-grant.ts";
 import { deviceLogin } from "../auth/device-login.ts";

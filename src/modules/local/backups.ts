@@ -1,4 +1,4 @@
-import { Effect, Option, Schema } from "effect";
+import { DateTime, Effect, Option, Schema } from "effect";
 import {
   chmodSync,
   existsSync,
@@ -11,18 +11,18 @@ import {
   writeFileSync,
 } from "node:fs";
 import path from "node:path";
-import type { Ensured, Planned } from "../../core/action.ts";
-import { fail } from "../../core/errors.ts";
-import { envWord } from "../../core/env-word.ts";
-import { localRef } from "../../core/ref.ts";
-import { command } from "../../core/invocation.ts";
-import { configDir } from "../../core/secret-store.ts";
+import type { Ensured, Planned } from "../../core/cli/action.ts";
+import { fail } from "../../core/cli/errors.ts";
+import { envWord } from "../../core/env/env-word.ts";
+import { localRef } from "../../core/store/ref.ts";
+import { command } from "../../core/cli/invocation.ts";
+import { configDir } from "../../core/store/secret-store.ts";
 import type {
   Backup,
   BackupAdded,
   BackupSource,
   Restored,
-} from "../../core/store.ts";
+} from "../../core/store/store.ts";
 import type { LocalConfig } from "./compose.ts";
 import {
   containersOf,
@@ -189,7 +189,7 @@ const makeBackup = (config: LocalConfig, name: string) =>
     yield* packMedia(compose, partial);
 
     const manifest: Manifest = {
-      createdAt: new Date().toISOString(),
+      createdAt: DateTime.formatIso(yield* DateTime.now),
       name,
       saleorVersion: config.saleorVersion,
       store: config.name,

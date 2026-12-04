@@ -1,5 +1,5 @@
-import { fail } from "../../core/errors.ts";
-import { target } from "../../core/target.ts";
+import { fail } from "../../core/cli/errors.ts";
+import { target } from "../../core/cli/target.ts";
 import { organizationChoices } from "./lookup.ts";
 
 export const organization = target({

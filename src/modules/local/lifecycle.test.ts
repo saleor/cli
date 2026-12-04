@@ -6,9 +6,9 @@ import net from "node:net";
 import os from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import { fail } from "../../core/errors.ts";
-import { OutputFlag } from "../../core/output.ts";
-import { SecretStore } from "../../core/secret-store.ts";
+import { fail } from "../../core/cli/errors.ts";
+import { OutputFlag } from "../../core/cli/output.ts";
+import { SecretStore } from "../../core/store/secret-store.ts";
 import { Docker } from "./docker.ts";
 import { down, list, planDown, planUp, up } from "./lifecycle.ts";
 import { instanceDir, readConfig } from "./state.ts";
@@ -120,7 +120,7 @@ it("reuses ports, secrets and volumes across up/down/up", async () => {
 
 it("recovers setup after a migration failure without changing credentials", async () => {
   failing = "migrate";
-  expect((await runLocal(up(options).pipe(Effect.flip))).code).toBe(
+  expect((await runLocal(up(options).pipe(Effect.flip)))._tag).toBe(
     "DOCKER_FAILED"
   );
   const initialSecrets = new Map(secrets);
@@ -134,7 +134,7 @@ it("recovers setup after a migration failure without changing credentials", asyn
 it("returns NOT_READY after launch and can be retried", async () => {
   ready = false;
   const failure = await runLocal(up(options).pipe(Effect.flip));
-  expect(failure.code).toBe("NOT_READY");
+  expect(failure._tag).toBe("NOT_READY");
   expect(failure.suggestion).toContain("Docker");
   expect((await runLocal(readConfig("test")))?.initialized).toBe(true);
   ready = true;
@@ -159,7 +159,7 @@ it("removes volumes, credentials and state when deleting data", async () => {
 it("rejects unsafe names before invoking Docker", async () => {
   expect(
     (await runLocal(up({ ...options, name: "../../other" }).pipe(Effect.flip)))
-      .code
+      ._tag
   ).toBe("USAGE_ERROR");
   expect(calls).toStrictEqual([]);
 });
@@ -191,7 +191,7 @@ it("names the differing option of an existing store", async () => {
     up({ ...options, saleorVersion: "3.22.0" }).pipe(Effect.flip)
   );
 
-  expect(failure.code).toBe("NAME_CONFLICT");
+  expect(failure._tag).toBe("NAME_CONFLICT");
   expect(failure.message).toContain(
     'Saleor version is "3.23.41", not "3.22.0"'
   );
@@ -215,7 +215,7 @@ it("names a published port that another program took", async () => {
 
   try {
     const failure = await runLocal(up(options).pipe(Effect.flip));
-    expect(failure.code).toBe("PORT_IN_USE");
+    expect(failure._tag).toBe("PORT_IN_USE");
     expect(failure.message).toContain(String(config?.dashboardPort));
     expect(failure.suggestion).toContain("--new-ports");
 
@@ -261,7 +261,7 @@ it("plans up: create, finish, reuse or add sample data", async () => {
       await runLocal(
         planUp({ ...options, saleorVersion: "3.22.0" }).pipe(Effect.flip)
       )
-    ).code
+    )._tag
   ).toBe("NAME_CONFLICT");
 });
 

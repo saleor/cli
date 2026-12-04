@@ -3,11 +3,11 @@ import {
   absent,
   DEFAULT_WAIT_SECONDS,
   type Planned,
-} from "../../core/action.ts";
-import { fail } from "../../core/errors.ts";
-import type { Store, StoreSource } from "../../core/store.ts";
-import { notice } from "../../core/output.ts";
-import { deadlineIn } from "../../core/readiness.ts";
+} from "../../core/cli/action.ts";
+import { fail } from "../../core/cli/errors.ts";
+import type { Store, StoreSource } from "../../core/store/store.ts";
+import { notice } from "../../core/cli/output.ts";
+import { deadlineIn } from "../../core/cli/readiness.ts";
 import { CloudApi, orDescribe } from "./api/client.ts";
 import { populateEnvironmentDatabase } from "./api/contract.ts";
 import { currentUser } from "./auth/current-user.ts";
@@ -97,9 +97,12 @@ const remove = (id: string, { timeout }: { readonly timeout: number }) =>
 
     return {
       action: "delete",
-      apply: Effect.as(
-        deleteEnvironment(organization, env, deadlineIn(timeout)),
-        {}
+      // The wait budget starts once the deletion is confirmed, not when it is planned.
+      apply: deadlineIn(timeout).pipe(
+        Effect.flatMap((deadline) =>
+          deleteEnvironment(organization, env, deadline)
+        ),
+        Effect.as({})
       ),
       details,
       risk: "All its data is deleted. This cannot be undone.",
@@ -126,7 +129,7 @@ const populate = (environment: Store) =>
     if (started.task_id !== null) {
       yield* waitForTask({
         taskId: started.task_id,
-        deadline: deadlineIn(DEFAULT_WAIT_SECONDS),
+        deadline: yield* deadlineIn(DEFAULT_WAIT_SECONDS),
         label: "Loading sample data",
       });
     }
@@ -144,6 +147,6 @@ export const cloudStores = {
   }),
   populate,
   remove,
-  staffToken: cloudLoginToken,
+  staffToken: () => cloudLoginToken,
   token: cloudAppToken,
 } satisfies StoreSource<unknown>;

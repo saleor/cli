@@ -9,7 +9,7 @@ The code, the help text and the docs use the same words, with one meaning each:
 | Word | Means | Not |
 | --- | --- | --- |
 | **store** | A running Saleor (its GraphQL API and Dashboard), wherever it runs. `Store` in code. | instance, stack |
-| **ref** | A store's stable name: `local:<name>` or `cloud:<org>/<environment key>` (`src/core/ref.ts`). | id, key |
+| **ref** | A store's stable name: `local:<name>` or `cloud:<org>/<environment key>` (`src/core/store/ref.ts`). | id, key |
 | **project** | A folder with `saleor.yml`, found by walking up from where a command runs. | workspace |
 | **environment** | A name in `saleor.yml` for one of the project's stores: a ref, or a local definition. | alias |
 | **local definition** | An environment every checkout creates its own local store from; this checkout's store is its **binding**. | recipe |
@@ -43,11 +43,11 @@ saleor backup remove [<env>]        saleor backup restore [<env>] --backup <name
 - **Seven nouns.** `env` (the stores a project works with), `backup` (copies of their data, kept where they run), `config` (their configuration), `storefront`, `api` (a store's own GraphQL API), `app` (the apps installed on a store) and `webhook` (its webhooks, received here). Top-level verbs (`init`, `login`, `logout`, `onboard`, `commands`) are about the CLI or a new project, not a resource.
 - **One way to name a store.** The word after the verb, `<env>`: a name from `saleor.yml` (`local`, `staging`) or a store ref (`local:<name>`, `cloud:<org>/<env key>`) for any store, inside a project or not. No command but `init` names a store with a flag. `<env>` defaults to `SALEOR_ENV`, then the project's only environment, then a question.
 - **Where a store runs is configuration, not a command.** Local and Cloud stores answer the same commands. Each module that runs stores is an adapter behind `env` (a store source, below), as a database adapter is behind Rails' `db:migrate`. A source that cannot do something (stop a Cloud environment) is refused with a usage error, not given its own command.
-- **A closed set of verbs, in pairs.** Each kind has its verbs, and a verb means the same change everywhere: `add`/`remove`, `start`/`stop`, `pull`/`deploy`. A new verb is a decision made in `src/core/conventions.test.ts`, not in passing. `reinstall` (`app reinstall`) and `restore` (`backup restore`) are the unpaired change verbs: Saleor apps cannot be updated in place, so `reinstall` names a delete and a new install as one step; `restore` replaces a store's data with a backup's, which nothing undoes but another restore.
+- **A closed set of verbs, in pairs.** Each kind has its verbs, and a verb means the same change everywhere: `add`/`remove`, `start`/`stop`, `pull`/`deploy`. A new verb is a decision made in `src/conventions.test.ts`, not in passing. `reinstall` (`app reinstall`) and `restore` (`backup restore`) are the unpaired change verbs: Saleor apps cannot be updated in place, so `reinstall` names a delete and a new install as one step; `restore` replaces a store's data with a backup's, which nothing undoes but another restore.
 
 Every command is an action of one **kind**. The kind is the policy: which flags exist, how targets are found, when it asks for confirmation, what `--dry-run` does, how its result is shaped and what the catalog says about its safety. A command declares its kind and supplies only what is specific to it. It does not implement any of the rules below itself.
 
-The rules live in `src/core/action.ts` (kinds), `src/core/target.ts` (targets), `src/core/stores.ts`, `src/core/env-word.ts` and `src/core/ref.ts` (`<env>`), `src/core/errors.ts` (error codes) and `src/core/invocation.ts` (hints). `src/core/conventions.test.ts` checks every registered command against them, grammar included.
+The rules live in `src/core/cli/action.ts` (kinds), `src/core/cli/target.ts` (targets), `src/core/env/stores.ts`, `src/core/env/env-word.ts` and `src/core/store/ref.ts` (`<env>`), `src/core/cli/errors.ts` (error codes) and `src/core/cli/invocation.ts` (hints). `src/conventions.test.ts` checks every registered command against them, grammar included.
 
 ## Kinds
 
@@ -93,7 +93,7 @@ Answers given at prompts are recorded. Every hint that says what to run next inc
 
 ## Errors
 
-Every error code, with its exit code and whether retrying can help, is listed in `ERRORS` (`src/core/errors.ts`) and published by `saleor commands --json`. Pick a code by its meaning there:
+Every error code, with its exit code and whether retrying can help, is listed in `ERRORS` (`src/core/cli/errors.ts`) and published by `saleor commands --json`. Pick a code by its meaning there:
 
 - exit 2 means the command line must change: `USAGE_ERROR` for invalid values, `CONTEXT_MISSING` for missing targets, `AMBIGUOUS_TARGET` for a name that matches several;
 - `UNAVAILABLE` (retry) is for the service's current state;
@@ -117,7 +117,7 @@ Menus are generated from the registered commands, never written by hand:
 
 ## `init`
 
-`init` is composed in `src/core/setup.ts` from **setup providers** that modules contribute through `defineModule({ setup })`. Every provider has a flag (`--cloud`, `--local`). The default one (Cloud) is used without its flag outside a terminal; in a terminal, its flag skips asking where the store should run, as onboarding does when it hands over to `init`.
+`init` is composed in `src/core/commands/setup.ts` from **setup providers** that modules contribute through `defineModule({ setup })`. Every provider has a flag (`--cloud`, `--local`). The default one (Cloud) is used without its flag outside a terminal; in a terminal, its flag skips asking where the store should run, as onboarding does when it hands over to `init`.
 
 The provider is chosen in this order:
 
@@ -132,7 +132,7 @@ Modules that build on a store contribute a **setup extension** (`defineModule({ 
 
 ## Environments and sources
 
-`env` is core, like `init`: modules never own it. A module that runs stores contributes a **store source** (`defineModule({ stores })`, `src/core/store.ts`): how to list and find its stores, and the lifecycle steps it can carry out (`start`, `stop`, `remove`), each returning a plan like any other action. `env` resolves `<env>` to a ref, picks the source by the ref's kind and hands it the step; `src/core/environments.ts` holds the commands and knows no provider. Today the local source starts, stops, removes and keeps backups on this computer; the Cloud source removes sandboxes and keeps backups. `backup` works the same way: a source that keeps backups offers `backups` (list, add, remove, restore), and `backup` refuses the others.
+`env` is core, like `init`: modules never own it. A module that runs stores contributes a **store source** (`defineModule({ stores })`, `src/core/store/store.ts`): how to list and find its stores, and the lifecycle steps it can carry out (`start`, `stop`, `remove`), each returning a plan like any other action. `env` resolves `<env>` to a ref, picks the source by the ref's kind and hands it the step; `src/core/commands/environments.ts` holds the commands and knows no provider. Today the local source starts, stops, removes and keeps backups on this computer; the Cloud source removes sandboxes and keeps backups. `backup` works the same way: a source that keeps backups offers `backups` (list, add, remove, restore), and `backup` refuses the others.
 
 A source that needs a login shows a "Log in to …" row in the picker instead of failing it (a **detour** in `target.ts`: a row that does something and then asks again), and an explicit ref that needs one offers it at a terminal. Modules never import each other.
 

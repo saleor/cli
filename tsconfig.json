@@ -16,6 +16,18 @@
     "plugins": [
       {
         "name": "@effect/language-service",
+        "diagnosticSeverity": {
+          "effectSucceedWithVoid": "error",
+          "globalDateInEffect": "error",
+          "lazyEffect": "error",
+          "mapSomeToAsSome": "error",
+          "optionMatchToFromOption": "error",
+          "preferSucceedSomeOrNone": "error",
+          "preferTypedSchemaDecoder": "error",
+          "runEffectInsideEffect": "error",
+          "schemaNumber": "error",
+          "schemaSyncInEffect": "error"
+        },
         "allowedUnstableApis": [
           "effect/cli",
           "effect/http",

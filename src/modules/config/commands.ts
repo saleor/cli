@@ -1,5 +1,5 @@
 import { Effect, Option, Semaphore } from "effect";
-import { given } from "../../core/target.ts";
+import { given } from "../../core/cli/target.ts";
 import { Command } from "effect/cli";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import {
@@ -8,17 +8,17 @@ import {
   listing,
   type Planned,
   type TargetRef,
-} from "../../core/action.ts";
-import { result } from "../../core/command.ts";
-import { fail } from "../../core/errors.ts";
-import { HideFromMenu } from "../../core/menu.ts";
-import { option } from "../../core/inputs.ts";
-import { envInput } from "../../core/stores.ts";
-import { command } from "../../core/invocation.ts";
-import { notice, shown } from "../../core/output.ts";
-import { lastDeploy, recordDeploy } from "../../core/deploy-record.ts";
-import { ago } from "../../core/durations.ts";
-import { findProject } from "../../core/project.ts";
+} from "../../core/cli/action.ts";
+import { result } from "../../core/cli/command.ts";
+import { fail } from "../../core/cli/errors.ts";
+import { HideFromMenu } from "../../core/cli/menu.ts";
+import { option } from "../../core/cli/inputs.ts";
+import { envInput } from "../../core/env/stores.ts";
+import { command } from "../../core/cli/invocation.ts";
+import { notice, shown } from "../../core/cli/output.ts";
+import { lastDeploy, recordDeploy } from "../../core/project/deploy-record.ts";
+import { ago } from "../../core/cli/durations.ts";
+import { findProject } from "../../core/project/project.ts";
 import { planDeploy } from "./deploying.ts";
 import { applies, pulledSentence, review } from "./describe.ts";
 import { GUIDE } from "./draft.ts";
@@ -345,7 +345,7 @@ const statusCommand = config.list({
               state: deployable === 0 ? "in sync" : "changes to deploy",
             };
           }).pipe(
-            Effect.catchTag("CliFailure", (failure) =>
+            Effect.catch((error) =>
               Effect.succeed({
                 deployable: 0,
                 environment: name,
@@ -353,7 +353,7 @@ const statusCommand = config.list({
                 ref,
                 saleorVersion: null,
                 skipped: 0,
-                state: `unknown: ${failure.code}`,
+                state: `unknown: ${error._tag}`,
               })
             )
           ),

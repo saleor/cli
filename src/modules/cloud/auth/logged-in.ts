@@ -1,6 +1,6 @@
 import { Effect, Layer } from "effect";
 import { FetchHttpClient } from "effect/http";
-import { SecretStoreLive } from "../../../core/secret-store.ts";
+import { SecretStoreLive } from "../../../core/store/secret-store.ts";
 import { Session, SessionLive } from "./session.ts";
 
 export const sessionLayer = SessionLive.pipe(
