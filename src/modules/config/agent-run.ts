@@ -3,7 +3,7 @@ import { spawn } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { detectCodingAgents } from "../../core/commands/agents.ts";
+import { detectCodingAgents, executable } from "../../core/commands/agents.ts";
 import { fail } from "../../core/cli/errors.ts";
 
 // Running a coding agent installed on this computer without tools: it gets a prompt
@@ -267,11 +267,16 @@ export const agentRunLine = (agent: HeadlessAgent, session: AgentRun) =>
     ...(session.id === undefined ? [] : [`session ${shortId(session.id)}`]),
   ].join(" · ");
 
-export const installedHeadlessAgents = (): readonly HeadlessAgent[] =>
+// Only agents whose command can actually be run: a config folder alone is not
+// enough, so nothing is offered that would fail when chosen.
+export const installedHeadlessAgents = (
+  env: NodeJS.ProcessEnv = process.env
+): readonly HeadlessAgent[] =>
   detectCodingAgents()
     .filter(
       (agent): agent is typeof agent & { id: HeadlessAgent["id"] } =>
-        agent.detected && (agent.id === "claude" || agent.id === "codex")
+        (agent.id === "claude" || agent.id === "codex") &&
+        executable(agent.id, env)
     )
     .map((agent) => ({ id: agent.id, label: agent.label }));
 
