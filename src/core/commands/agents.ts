@@ -10,7 +10,7 @@ export interface CodingAgent {
   readonly skillsDirectory: (scope: "project" | "user") => string;
 }
 
-const executable = (name: string, env: NodeJS.ProcessEnv) =>
+export const executable = (name: string, env: NodeJS.ProcessEnv) =>
   (env.PATH ?? "").split(path.delimiter).some((directory) => {
     if (!directory) {
       return false;
