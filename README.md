@@ -13,7 +13,7 @@ The Saleor CLI sets up a whole Saleor project: the store, in Saleor Cloud or loc
 - **Local stores.** Run Saleor in Docker on your computer with `saleor env start`.
 - **Configuration as code.** `config pull` writes a store's configuration to `config.yml`. `config diff` shows how a store differs from it, and `config deploy` makes the store match, listing each change as a sentence first.
 - **One project file.** `saleor.yml` names your stores and lists the storefront and apps, so commands take a store by name: `saleor config deploy staging`.
-- **Built for coding agents.** `--agent` gives JSON results without questions, with documented exit and error codes. Inside a coding agent, the CLI stops asking questions on its own. The welcome installs Saleor skills in your coding agent, and `init` writes an `AGENTS.md` for the project.
+- **Built for coding agents.** `--agent` gives JSON results without questions, with documented exit and error codes, and `SALEOR_CLOUD_TOKEN` replaces the browser login. Inside a coding agent, the CLI stops asking questions on its own. The welcome installs Saleor skills in your coding agent, and `init` writes an `AGENTS.md` for the project.
 - **Webhooks on your computer.** `webhook listen` prints a store's webhooks as they arrive and can forward them to your app.
 
 Coming from 1.x? Log in again, and see the [docs](https://docs.saleor.io/cli) for which commands changed.
@@ -28,8 +28,6 @@ saleor
 ```
 
 `saleor` shows a short welcome the first time, and a menu of commands after that. `saleor init` creates a store. Add `--help` to any command.
-
-In scripts, pass `--agent` and set `SALEOR_CLOUD_TOKEN` for Cloud access without a browser login. `saleor commands --agent` lists every command.
 
 ## Resources
 
