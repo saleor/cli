@@ -90,7 +90,7 @@ pnpm saleor env remove local:demo --dry-run
 
 `saleor commands --json` publishes `kind`, `destructive` and `warning` for each command. Only commands that can lose data are destructive and take `--force`: `env remove`, `backup remove`, `backup restore`, and `config pull` when it replaces edits. `env stop` keeps data and asks nothing.
 
-See `pnpm saleor --help` for more commands and [known limitations](limitations.md).
+See `pnpm saleor --help` for more commands.
 
 ## Local stores
 

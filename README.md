@@ -118,7 +118,7 @@ pnpm saleor env remove cloud:my-org/<env key>
 
 Pass `--agent` (shorthand for `--json --no-input`) on agent and script invocations for structured output without prompts; do not rely on automatic agent detection. Discover commands and their inputs with `pnpm saleor commands --agent`. Supply the resource names and options your command needs. For unattended Cloud access, set `SALEOR_CLOUD_TOKEN` to a Cloud API token.
 
-See the [CLI reference](docs/reference.md) for automation and advanced options, or [known limitations](docs/limitations.md).
+See the [CLI reference](docs/reference.md) for automation and advanced options.
 
 ## Development checks
 

@@ -120,7 +120,7 @@ New error codes, added to `ERRORS` and never repurposed: `CONFIG_INVALID`, `DEPL
 
 The config module adds a **setup extension**, like the storefront module. Its question comes after the provider's: start from *the store as it is*, *a recipe*, or *a copy of another store's configuration* (`--recipe <name>`, `--from <env|ref>`). Its plan joins `init`'s plan, so `--dry-run` and the review show it. It deploys once the store is ready and writes `config.yml` and the manifest into the project folder. Its result goes under `data.config`.
 
-Pre-warmed Cloud environments come with whatever database Cloud chose (`limitations.md`), and deploy deletes entities in a section that are not in `config.yml`. So a configuration is never deployed into a pre-warmed environment: when the extension deploys one (anything but Saleor's sample data), it asks for a blank store (`BlankStore` in `core/commands/setup.ts`), and Cloud creates the sandbox with a domain label of its own (the name plus a random suffix) instead of taking one from the pool. A store that already exists is reused as it is, and the draft is merged onto it.
+Pre-warmed Cloud environments come with whatever database Cloud chose, and deploy deletes entities in a section that are not in `config.yml`. So a configuration is never deployed into a pre-warmed environment: when the extension deploys one (anything but Saleor's sample data), it asks for a blank store (`BlankStore` in `core/commands/setup.ts`), and Cloud creates the sandbox with a domain label of its own (the name plus a random suffix) instead of taking one from the pool. A store that already exists is reused as it is, and the draft is merged onto it.
 
 ### The project manifest
 
@@ -183,7 +183,7 @@ What has to change in Configurator to get there (from reading 3.23.2):
 - `ServiceComposer.compose(client, configPath)` ties services to a file through `YamlConfigurationManager`. The engine should take configuration objects; reading and writing files belongs to the front doors.
 - `src/lib/graphql/client.ts` takes a fixed token. Take the `auth` function above.
 - `src/modules/recipe/recipe-repository.ts` reads recipes from `dist/recipes` relative to `import.meta.url`. The CLI bundles into one file, so recipes become embedded data.
-- Load the engine with a dynamic `import()` from the module's layer, so `env list` does not pay for urql, zod and the schema. `limitations.md` notes there is no startup budget yet; this is where one starts to matter.
+- Load the engine with a dynamic `import()` from the module's layer, so `env list` does not pay for urql, zod and the schema. There is no startup budget yet; this is where one starts to matter.
 
 **Where the code lives (updated 2026-10-30).** Configurator owns its engine, generated declarations, legacy CLI and release flow in `saleor/configurator`. This repository owns the native command surface and `src/modules/config/engine.ts`, a lazy adapter around the public `@saleor/configurator` entry. Upstream tests cover engine behavior; CLI tests cover the integration and host contract.
 
@@ -297,7 +297,7 @@ Each phase ends at a gate. A gate is evidence, not a date.
 **Phase 1: extract the engine (no visible change).** Move the code into the monorepo with its history. Apply the refactors listed in section 4 behind the legacy front door. Publish a 3.23.x patch release built from the new structure.
 *Gate:* V3 green; V1 byte-identical; V2 old-vs-new green on the full corpus; the Action unchanged and passing on a sample repository.
 
-**Phase 2: native module and the parity release.** `config validate|pull|diff|deploy|recipes|schema` for local, URL and Cloud stores, with `<env>`, `SALEOR_TOKEN`, local sign-in, error codes, catalog entries, menu entries and the version preflight. Every existing Configurator user can switch: they hold a token already. Make the CLI installable and publish it (`limitations.md`: it is not yet). Generate the mapping guide from V0, and point the skills and the Claude plugin at `saleor config`. **Soft-deprecate `@saleor/configurator` in the same release.**
+**Phase 2: native module and the parity release.** `config validate|pull|diff|deploy|recipes|schema` for local, URL and Cloud stores, with `<env>`, `SALEOR_TOKEN`, local sign-in, error codes, catalog entries, menu entries and the version preflight. Every existing Configurator user can switch: they hold a token already. Make the CLI installable and publish it. Generate the mapping guide from V0, and point the skills and the Claude plugin at `saleor config`. **Soft-deprecate `@saleor/configurator` in the same release.**
 *Gate:* V4 green; V1 operation logs equal for native; V2 native-vs-legacy green on local stacks; mapping guide complete; the team has used it for real work.
 
 **Phase 3: the workbench loops.** The `saleor.yml` manifest, the `init` extension (`--recipe`, `--from`), `config status`, `--against`, the context-aware menu, and a v2 Action built on `saleor` while the v1 Action keeps working.
