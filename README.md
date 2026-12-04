@@ -1,24 +1,12 @@
 <div align="center">
   <img width="150" alt="Saleor CLI" src="https://user-images.githubusercontent.com/200613/221163557-797cf981-3c65-4a0b-afd3-304b6d7ac537.png">
   <h1>Saleor CLI</h1>
-  <p>Create, configure and run Saleor stores from your terminal, or let your coding agent do it.</p>
+  <p>Create, configure, and run Saleor stores from your terminal.</p>
 </div>
 
-The Saleor CLI sets up a whole Saleor project: the store, in Saleor Cloud or locally in Docker, its configuration, a storefront and your own apps. `saleor init` takes you from an empty folder to a running store with a connected storefront.
+Saleor CLI takes you from an empty folder to a running Saleor project. Create stores in Saleor Cloud or locally with Docker, manage store configuration as code, and connect storefronts and apps.
 
-## What's new in 2.0
-
-2.0 is a rewrite. 1.x managed Saleor Cloud resources one command at a time; 2.0 manages a project, and works as well for coding agents as for people.
-
-- **Local stores.** Run Saleor in Docker on your computer with `saleor env start`.
-- **Configuration as code.** `config pull` writes a store's configuration to `config.yml`. `config diff` shows how a store differs from it, and `config deploy` makes the store match, listing each change as a sentence first.
-- **One project file.** `saleor.yml` names your stores and lists the storefront and apps, so commands take a store by name: `saleor config deploy staging`.
-- **Built for coding agents.** `--agent` gives JSON results without questions, with documented exit and error codes, and `SALEOR_CLOUD_TOKEN` replaces the browser login. Inside a coding agent, the CLI stops asking questions on its own. The welcome installs Saleor skills in your coding agent, and `init` writes an `AGENTS.md` for the project.
-- **Webhooks on your computer.** `webhook listen` prints a store's webhooks as they arrive and can forward them to your app.
-
-Coming from 1.x? Log in again, and see the [docs](https://docs.saleor.io/cli) for which commands changed.
-
-## Install
+## Getting started
 
 Requires Node.js 22.18 or newer.
 
@@ -27,10 +15,20 @@ npm i -g @saleor/cli
 saleor
 ```
 
-`saleor` shows a short welcome the first time, and a menu of commands after that. `saleor init` creates a store. Add `--help` to any command.
+Running `saleor` walks you through a short welcome the first time, and opens an interactive menu after that. Jump straight into a new project with `saleor init`, or add `--help` to any command.
+
+## What you can do
+
+- **Bootstrap a full project.** `saleor init` creates a store, sets up `saleor.yml` and `config.yml` (from a description, prompts, or another store), and can scaffold a storefront and apps.
+- **Run stores locally or in Saleor Cloud.** Spin up local Docker stores alongside Saleor Cloud environments and target any of them by name (`env`).
+- **Keep store configuration as code.** Pull a store's setup into `config.yml`, inspect diffs, and deploy changes across environments (`config`).
+- **Build storefronts and apps.** Scaffold a storefront or custom app, switch which store your storefront points to, and install apps from manifest URLs or the Saleor App Store (`storefront`, `app`).
+- **Debug webhooks locally.** Stream a store's webhooks straight to your terminal and forward them to your local app (`webhook listen`).
+- **Query the API and manage backups.** Run GraphQL requests against any store (`api call`), and back up or restore both local and Cloud stores (`backup`).
+- **Work with scripts and coding agents.** Pass `--agent` for JSON output without prompts (prompts also turn off automatically inside coding agents), set `SALEOR_CLOUD_TOKEN` to skip browser login, install Saleor skills during setup, and get an `AGENTS.md` in new projects.
 
 ## Resources
 
-- [Saleor CLI on docs.saleor.io](https://docs.saleor.io/cli)
-- [Command reference](docs/commands.md): every command, flag, exit code and error code, generated from the CLI
-- [Development](DEVELOPMENT.md): building, testing and releasing the CLI
+- [Documentation](https://docs.saleor.io/cli): guides, workflows, and moving from 1.x
+- [Command reference](docs/commands.md): every command, flag, exit code, and error code
+- [Development](DEVELOPMENT.md): building, testing, and contributing to the CLI
