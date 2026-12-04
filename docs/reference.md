@@ -17,7 +17,7 @@ Explicit `login` still waits for browser approval until the device code expires.
 - **Notices.** Something worth knowing before a change, such as that a new environment in a project outside the free plan might be charged depending on the plan, is said once right before it happens: in the `--dry-run` preview (`notice`), in the review before creating, or on stderr.
 - **Waiting.** `--timeout <seconds>` bounds how long a command waits for work it started; the work carries on after that. `--timeout 0` checks once.
 
-For unattended use, set `SALEOR_CLOUD_TOKEN` to a Cloud API token from the Cloud dashboard. It overrides any saved login. Cloud tokens do not grant access to the store API.
+For unattended use, set `SALEOR_CLOUD_TOKEN` to a Cloud API token from the Cloud dashboard. It overrides any saved login.
 
 ## Examples
 
@@ -137,7 +137,7 @@ When `init` copies in a storefront or an app, the project folder becomes one git
 
 ## Store API and webhooks
 
-`api call` and `webhook listen` use the store's own API. Its token comes from `SALEOR_TOKEN` (only for commands that reach one store), then a token saved for the store, then the store's own sign-in (local stores sign in as the admin the CLI created), then a prompt in a terminal that offers to save it. Without a terminal and without a token, they fail with `STORE_AUTH_REQUIRED`, saying which permissions to give the token. Saleor Cloud does not issue store tokens to the CLI yet: create an app token in the store's Dashboard.
+`api call` and `webhook listen` use the store's own API. Its token comes from `SALEOR_TOKEN` (only for commands that reach one store), then a token saved for the store, then the store's own sign-in, then a prompt in a terminal that offers to save it. Without a terminal and without a token, they fail with `STORE_AUTH_REQUIRED`, saying which permissions to give the token. A local store signs in as the admin the CLI created. For a Cloud store, the CLI uses the Cloud login (or `SALEOR_CLOUD_TOKEN`) to create or reuse an app named `Saleor CLI` on the store, and saves that app's token; if the store refuses, make an app token in its Dashboard under Apps.
 
 - **`api call`.** The document comes from `--query`, or `--file <path>` (`--file -` reads stdin); `--variables` takes a JSON object. Queries and mutations are sent as given, without asking. `data` is the GraphQL answer's data. An answer with errors fails: `STORE_AUTH_INVALID` when the token lacks a permission (Saleor's message names it), `STORE_ERROR` otherwise; both carry `{data, errors}` in `error.details`. `--anonymous` sends no token.
 - **`webhook listen`.** It needs `--events` (comma-separated; `order_created`, `ORDER_CREATED` and `order.created` are the same) or `--subscription <file>`, whose events are used when `--events` is left out. It makes an app named `Saleor CLI listener <id>` with every permission the token's owner may grant, adds a webhook to a local HTTP listener on a random path, and deletes the app on Ctrl+C, SIGTERM or after `--count` deliveries; Ctrl+C exits 130. Each delivery shows Saleor's event, its payload and, with `--forward-to <url>`, your app's answer; the store gets that answer, so retries behave as they would for your app. In json mode, each delivery is a JSON line on stderr (`{"event": "webhook", "delivery": {event, receivedAt, headers, payload, forwarded}}`), and the result lists the deliveries with the app and webhook.
